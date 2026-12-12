@@ -68,19 +68,7 @@ E-Commerce Business Intelligence System/
 
 ---
 
-## GitHub Pages Showcase
-
-The `docs/` directory contains a self-contained static dashboard backed by `docs/data/olist_snapshot.json` (generated from all 99,441 Olist orders).  
-To publish it directly from GitHub:
-1. Go to **Settings > Pages > Build and deployment**.
-2. Select **Deploy from a branch** -> Branch **`main`**, Folder **`/docs`**, and click **Save**.
-3. Optionally pass `?api=https://your-backend-url` in the browser to switch from Snapshot Mode to a live FastAPI + WebSocket backend.
 
 ---
 
-## Resume Showcase Bullets
 
-- **Architected an end-to-end E-Commerce BI & Marketplace Analytics platform** around the 9-table **Olist** dataset (99,441 orders, R$ 16.01M GMV, 3,095 sellers) using **PostgreSQL Star Schema**, **SQLAlchemy**, and **FastAPI**.
-- **Engineered customer retention & demand ML pipelines**: KMeans RFM segmentation across 96k unique shoppers and cached **Prophet** daily GMV forecasting with automatic cache invalidation on live CSV ingestion.
-- **Built real-time operational telemetry**: WebSocket KPI broadcasting, seller SLA scorecards, and 27-state Brazilian logistics analytics demonstrating the review-score drop caused by late deliveries.
-- **Verified with automated testing**: End-to-end `pytest` suite covering ETL, KPI queries, RFM edge cases, forecasting, CSV foreign-key upserts, and frontend routes.

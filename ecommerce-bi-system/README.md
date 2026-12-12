@@ -1,6 +1,6 @@
 # Olist E-Commerce BI System (`ecommerce-bi-system`)
 
-See the root [README.md](../README.md) and [Oracle Cloud + GitHub Pages Guide](../deploy/oracle-cloud/DEPLOY.md) for full architecture, deployment, and resume highlights.
+See the root [README.md](../README.md) for architecture, Olist case study, and GitHub Pages showcase details.
 
 ## Local Run Commands
 

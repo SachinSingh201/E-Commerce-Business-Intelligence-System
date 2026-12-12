@@ -1,6 +1,6 @@
 # Olist Brazilian E-Commerce Business Intelligence System
 
-An end-to-end, production-ready Business Intelligence, Marketplace Operations, and Predictive Analytics platform modeled around **Olist** (Brazil's largest multi-seller e-commerce marketplace enabler), built with **PostgreSQL / SQLAlchemy**, **FastAPI**, **WebSockets**, **Prophet**, **Scikit-learn KMeans**, **Flask**, and a dual-mode **GitHub Pages + Oracle Cloud** showcase.
+An end-to-end Business Intelligence, Marketplace Operations, and Predictive Analytics platform modeled around **Olist** (Brazil's largest multi-seller e-commerce marketplace enabler), built with **PostgreSQL / SQLAlchemy**, **FastAPI**, **WebSockets**, **Prophet**, **Scikit-learn KMeans**, **Flask**, and a static **GitHub Pages** showcase.
 
 ---
 
@@ -11,25 +11,8 @@ Olist connects 3,000+ small and medium-sized Brazilian merchants to major market
 - **Executive Marketplace Health**: **R$ 16.01M** GMV across **99,441 orders**, **96,096 unique shoppers**, **3,095 active sellers**, **R$ 160.99 AOV**, and **4.09/5.0** average review score.
 - **Delivery SLA vs. Customer Satisfaction**: **91.89%** of orders arrive on time, while severely delayed orders (>5 days late) cause review scores to plummet — surfaced directly in the Sellers & Delivery SLA module.
 - **Customer Retention Bottleneck**: Only **3.12%** of shoppers make repeat purchases — addressed via log-scaled **RFM KMeans Segmentation** (*Champions*, *Loyal Customers*, *Potential Loyalists*, *At Risk*).
-- **Demand & Cashflow Planning**: **Prophet** time-series forecasting with 30/60/90-day confidence bands and intelligent caching (invalidated automatically upon live CSV order ingestion).
+- **Demand & Cashflow Planning**: **Prophet** time-series forecasting with 30/60/90-day confidence bands and caching (invalidated automatically upon live CSV order ingestion).
 - **Brazil Geographic Logistics**: State-level GMV, delivery lead time, and late-delivery rates mapped over 19,015 aggregated geolocation centroids.
-
----
-
-## Architecture: GitHub Pages + Oracle Cloud (Always Free)
-
-```
-+-----------------------------------+        HTTPS / WSS         +--------------------------------------+
-|   GitHub Pages Static Showcase    | -------------------------> |   Oracle Cloud Ampere A1 (Ubuntu)    |
-|   docs/index.html (Chart.js +     |   ?api=https://your-oci    |   Caddy Reverse Proxy (Auto SSL)     |
-|   Leaflet Brazil Geo Map)         |   (or Snapshot Mode JSON)  |     ├── /api/*  -> FastAPI + Uvicorn |
-+-----------------------------------+                            |     └── /*      -> Flask + Gunicorn  |
-                                                                 |   PostgreSQL 16 Star Schema          |
-                                                                 +--------------------------------------+
-```
-
-- **GitHub Pages (`docs/`)**: Runs zero-backend in **Snapshot Mode** (`docs/data/olist_snapshot.json`, precomputed from all 99,441 Olist orders) so recruiters can explore every chart immediately, and switches seamlessly to **Live Oracle Cloud API Mode** when connected.
-- **Oracle Cloud (`deploy/oracle-cloud/` & `docker-compose.yml`)**: Full PostgreSQL warehouse + FastAPI ML/WebSocket API + Flask multi-page BI dashboard.
 
 ---
 
@@ -38,8 +21,6 @@ Olist connects 3,000+ small and medium-sized Brazilian merchants to major market
 ```text
 E-Commerce Business Intelligence System/
 ├── docs/                              # GitHub Pages Interactive Showcase (Snapshot + Live API mode)
-├── deploy/oracle-cloud/               # Caddyfile, systemd units, & OCI deployment guide
-├── .github/workflows/                 # CI (pytest) & GitHub Pages auto-deploy
 ├── ecommerce-bi-system/
 │   ├── backend/app/
 │   │   ├── api/routes/                # dashboard, sales, operations, customers, forecasting
@@ -53,8 +34,6 @@ E-Commerce Business Intelligence System/
 │   ├── sql/                           # schema.sql, warehouse.sql (views/indexes), kpis.sql
 │   ├── notebooks/                     # eda.ipynb, segmentation.ipynb, forecasting.ipynb
 │   └── tests/                         # Automated pytest suite
-├── Dockerfile
-├── docker-compose.yml
 ├── requirements.txt
 └── .env.example
 ```
@@ -89,12 +68,13 @@ E-Commerce Business Intelligence System/
 
 ---
 
-## Deploy to GitHub Pages + Oracle Cloud
+## GitHub Pages Showcase
 
-See [deploy/oracle-cloud/DEPLOY.md](deploy/oracle-cloud/DEPLOY.md) for step-by-step instructions on:
-1. Enabling GitHub Pages via `.github/workflows/pages.yml`
-2. Running Docker Compose or systemd + Caddy SSL on Oracle Cloud Always Free (ARM64)
-3. Linking your GitHub Pages showcase to your Oracle Cloud live API URL.
+The `docs/` directory contains a self-contained static dashboard backed by `docs/data/olist_snapshot.json` (generated from all 99,441 Olist orders).  
+To publish it directly from GitHub:
+1. Go to **Settings > Pages > Build and deployment**.
+2. Select **Deploy from a branch** -> Branch **`main`**, Folder **`/docs`**, and click **Save**.
+3. Optionally pass `?api=https://your-backend-url` in the browser to switch from Snapshot Mode to a live FastAPI + WebSocket backend.
 
 ---
 
@@ -103,4 +83,4 @@ See [deploy/oracle-cloud/DEPLOY.md](deploy/oracle-cloud/DEPLOY.md) for step-by-s
 - **Architected an end-to-end E-Commerce BI & Marketplace Analytics platform** around the 9-table **Olist** dataset (99,441 orders, R$ 16.01M GMV, 3,095 sellers) using **PostgreSQL Star Schema**, **SQLAlchemy**, and **FastAPI**.
 - **Engineered customer retention & demand ML pipelines**: KMeans RFM segmentation across 96k unique shoppers and cached **Prophet** daily GMV forecasting with automatic cache invalidation on live CSV ingestion.
 - **Built real-time operational telemetry**: WebSocket KPI broadcasting, seller SLA scorecards, and 27-state Brazilian logistics analytics demonstrating the review-score drop caused by late deliveries.
-- **Deployed hybrid cloud showcase**: Static **GitHub Pages** interactive dashboard backed by a real-data snapshot and **Oracle Cloud (Docker / Caddy HTTPS)** live API integration, verified with an automated **pytest** CI suite.
+- **Verified with automated testing**: End-to-end `pytest` suite covering ETL, KPI queries, RFM edge cases, forecasting, CSV foreign-key upserts, and frontend routes.

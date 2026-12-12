@@ -1,0 +1,16 @@
+[Unit]
+Description=Olist E-Commerce BI FastAPI Backend
+After=network.target postgresql.service
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/apps/E-Commerce-Business-Intelligence-System/ecommerce-bi-system
+EnvironmentFile=/home/ubuntu/apps/E-Commerce-Business-Intelligence-System/.env
+ExecStart=/home/ubuntu/apps/E-Commerce-Business-Intelligence-System/.venv/bin/uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
+Restart=always
+RestartSec=5
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

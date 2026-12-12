@@ -1,35 +1,26 @@
-# E-Commerce Business Intelligence System
+# Olist E-Commerce BI System (`ecommerce-bi-system`)
 
-## Setup Instructions
+See the root [README.md](../README.md) and [Oracle Cloud + GitHub Pages Guide](../deploy/oracle-cloud/DEPLOY.md) for full architecture, deployment, and resume highlights.
 
-1.  **Database Setup:**
-    Ensure you have PostgreSQL running and a database created.
-    The default credentials used are:
-    - User: `your_username`
-    - Password: `your_password`
-    - Host: `localhost`
-    - Port: `5432`
-    - Database: `your_db_name`
+## Local Run Commands
 
-2.  **Run ETL:**
-    Populate the database with the Olist dataset:
-    ```bash
-    python backend/app/etl.py
-    ```
-
-3.  **Run Backend (FastAPI):**
-    ```bash
-    uvicorn backend.app.main:app --reload
-    ```
-    The API will be available at `http://localhost:8000`.
-
-4.  **Run Frontend (Flask):**
-    ```bash
-    python frontend/app.py
-    ```
-    The Dashboard will be available at `http://localhost:5000`.
-
-## Features
-- **Dashboard:** High-level KPIs and sales trends.
-- **Customer Segmentation:** RFM analysis using KMeans clustering.
-- **Revenue Forecasting:** 30-day forecast using Facebook Prophet.
+1. **Run ETL (populates PostgreSQL if `DB_ENGINE=postgresql`, or SQLite `data/olist_bi.db` by default):**
+   ```bash
+   python backend/app/etl.py
+   ```
+2. **Start FastAPI Backend (`http://localhost:8000`):**
+   ```bash
+   uvicorn backend.app.main:app --reload --port 8000
+   ```
+3. **Start Flask Frontend (`http://localhost:5000`):**
+   ```bash
+   python frontend/app.py
+   ```
+4. **Refresh GitHub Pages Snapshot (`../docs/data/olist_snapshot.json`):**
+   ```bash
+   python backend/app/export_snapshot.py
+   ```
+5. **Run Automated Tests:**
+   ```bash
+   pytest tests -v
+   ```

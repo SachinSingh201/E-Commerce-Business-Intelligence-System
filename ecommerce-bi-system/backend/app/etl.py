@@ -1,73 +1,148 @@
-import pandas as pd
-from sqlalchemy import create_engine, text
+from pathlib import Path
 import sys
-import os
+import pandas as pd
+from sqlalchemy import text
 
-# Add the project root to sys.path to import from backend
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
-from app.core.config import settings
+# Ensure ecommerce-bi-system/backend is importable regardless of cwd
+BACKEND_DIR = Path(__file__).resolve().parents[1]
+if str(BACKEND_DIR) not in sys.path:
+    sys.path.insert(0, str(BACKEND_DIR))
 
-engine = create_engine(settings.DATABASE_URL)
+from app.core.config import DATA_RAW_DIR, settings
+from app.core.database import Base, build_engine
+from app.models import (  # noqa: F401 - registers all SQLAlchemy models
+    Customer,
+    GeolocationCentroid,
+    Order,
+    OrderItem,
+    OrderReview,
+    Payment,
+    Product,
+    Seller,
+)
 
-def run_etl():
-    print("Starting ETL Process...")
-    
-    try:
-        # Load Data
-        print("Loading CSV files...")
-        customers = pd.read_csv('data/raw/olist_customers_dataset.csv')
-        orders = pd.read_csv('data/raw/olist_orders_dataset.csv')
-        products = pd.read_csv('data/raw/olist_products_dataset.csv')
-        order_items = pd.read_csv('data/raw/olist_order_items_dataset.csv')
-        payments = pd.read_csv('data/raw/olist_order_payments_dataset.csv')
 
-        # Rename misspelled columns in products to match model
-        products = products.rename(columns={
-            'product_name_lenght': 'product_name_length',
-            'product_description_lenght': 'product_description_length'
-        })
+def _clear_tables(conn, dialect_name: str) -> None:
+    tables = [
+        "order_reviews",
+        "payments",
+        "order_items",
+        "orders",
+        "products",
+        "sellers",
+        "customers",
+        "geolocation_centroids",
+    ]
+    if dialect_name == "postgresql":
+        conn.execute(text(f"TRUNCATE TABLE {', '.join(tables)} CASCADE"))
+    else:
+        for table in tables:
+            conn.execute(text(f"DELETE FROM {table}"))
 
-        # Convert date columns to datetime
-        print("Processing date columns...")
-        date_cols = [
-            'order_purchase_timestamp', 'order_approved_at', 
-            'order_delivered_carrier_date', 'order_delivered_customer_date', 
-            'order_estimated_delivery_date'
-        ]
-        for col in date_cols:
-            if col in orders.columns:
-                orders[col] = pd.to_datetime(orders[col])
-        
-        if 'shipping_limit_date' in order_items.columns:
-            order_items['shipping_limit_date'] = pd.to_datetime(order_items['shipping_limit_date'])
 
-        # Create tables if they don't exist
-        print("Creating tables (if not exist)...")
-        from app.models.customer import Customer
-        from app.models.order import Order
-        from app.models.product import Product
-        from app.models.payment import Payment
-        from app.models.order_item import OrderItem
-        from app.core.database import Base
-        Base.metadata.create_all(engine)
+def _write_df(df: pd.DataFrame, table_name: str, engine, dialect_name: str) -> None:
+    if df.empty:
+        return
+    if dialect_name == "postgresql":
+        df.to_sql(table_name, engine, if_exists="append", index=False, chunksize=2000, method="multi")
+    else:
+        df.to_sql(table_name, engine, if_exists="append", index=False, chunksize=1000)
 
-        # Clear existing data to avoid UniqueViolations
-        print("Clearing existing data...")
-        with engine.connect() as conn:
-            conn.execute(text("TRUNCATE TABLE payments, order_items, orders, products, customers CASCADE"))
-            conn.commit()
 
-        # Insert Data
-        print("Inserting data into PostgreSQL...")
-        customers.to_sql('customers', engine, if_exists='append', index=False)
-        orders.to_sql('orders', engine, if_exists='append', index=False)
-        products.to_sql('products', engine, if_exists='append', index=False)
-        order_items.to_sql('order_items', engine, if_exists='append', index=False)
-        payments.to_sql('payments', engine, if_exists='append', index=False)
+def run_etl(raw_dir: Path | str | None = None, database_url: str | None = None) -> dict:
+    raw_path = Path(raw_dir) if raw_dir else DATA_RAW_DIR
+    eng = build_engine(database_url or settings.DATABASE_URL)
+    dialect_name = eng.dialect.name
 
-        print("ETL COMPLETED SUCCESSFULLY")
-    except Exception as e:
-        print(f"ETL FAILED: {str(e)}")
+    print(f"Starting Olist 9-table ETL into {dialect_name} ({raw_path})...")
+
+    # 1. Load core relational CSVs
+    customers = pd.read_csv(raw_path / "olist_customers_dataset.csv")
+    sellers = pd.read_csv(raw_path / "olist_sellers_dataset.csv")
+    products = pd.read_csv(raw_path / "olist_products_dataset.csv")
+    translation = pd.read_csv(raw_path / "product_category_name_translation.csv")
+    orders = pd.read_csv(raw_path / "olist_orders_dataset.csv")
+    order_items = pd.read_csv(raw_path / "olist_order_items_dataset.csv")
+    payments = pd.read_csv(raw_path / "olist_order_payments_dataset.csv")
+    reviews = pd.read_csv(raw_path / "olist_order_reviews_dataset.csv")
+    geolocation = pd.read_csv(raw_path / "olist_geolocation_dataset.csv")
+
+    # 2. Transform products & attach English category translation
+    products = products.rename(
+        columns={
+            "product_name_lenght": "product_name_length",
+            "product_description_lenght": "product_description_length",
+        }
+    )
+    products = products.merge(translation, on="product_category_name", how="left")
+    products["product_category_name_english"] = products["product_category_name_english"].fillna(
+        products["product_category_name"].fillna("uncategorized")
+    )
+
+    # 3. Parse datetime columns
+    order_date_cols = [
+        "order_purchase_timestamp",
+        "order_approved_at",
+        "order_delivered_carrier_date",
+        "order_delivered_customer_date",
+        "order_estimated_delivery_date",
+    ]
+    for col in order_date_cols:
+        if col in orders.columns:
+            orders[col] = pd.to_datetime(orders[col], errors="coerce")
+
+    if "shipping_limit_date" in order_items.columns:
+        order_items["shipping_limit_date"] = pd.to_datetime(
+            order_items["shipping_limit_date"], errors="coerce"
+        )
+
+    for col in ("review_creation_date", "review_answer_timestamp"):
+        if col in reviews.columns:
+            reviews[col] = pd.to_datetime(reviews[col], errors="coerce")
+
+    # 4. Deduplicate composite keys & build geolocation centroids
+    reviews = reviews.drop_duplicates(subset=["review_id", "order_id"])
+    payments = payments.drop_duplicates(subset=["order_id", "payment_sequential"])
+    order_items = order_items.drop_duplicates(subset=["order_id", "order_item_id"])
+
+    geo_centroids = (
+        geolocation.groupby("geolocation_zip_code_prefix", as_index=False)
+        .agg(
+            lat=("geolocation_lat", "mean"),
+            lng=("geolocation_lng", "mean"),
+            city=("geolocation_city", "first"),
+            state=("geolocation_state", "first"),
+        )
+        .rename(columns={"geolocation_zip_code_prefix": "zip_code_prefix"})
+    )
+
+    # 5. Create schema & load tables in dependency order
+    Base.metadata.create_all(eng)
+    with eng.begin() as conn:
+        _clear_tables(conn, dialect_name)
+
+    _write_df(geo_centroids, "geolocation_centroids", eng, dialect_name)
+    _write_df(customers, "customers", eng, dialect_name)
+    _write_df(sellers, "sellers", eng, dialect_name)
+    _write_df(products, "products", eng, dialect_name)
+    _write_df(orders, "orders", eng, dialect_name)
+    _write_df(order_items, "order_items", eng, dialect_name)
+    _write_df(payments, "payments", eng, dialect_name)
+    _write_df(reviews, "order_reviews", eng, dialect_name)
+
+    counts = {
+        "geolocation_centroids": len(geo_centroids),
+        "customers": len(customers),
+        "sellers": len(sellers),
+        "products": len(products),
+        "orders": len(orders),
+        "order_items": len(order_items),
+        "payments": len(payments),
+        "order_reviews": len(reviews),
+    }
+    print("ETL COMPLETED SUCCESSFULLY:", counts)
+    return counts
+
 
 if __name__ == "__main__":
     run_etl()

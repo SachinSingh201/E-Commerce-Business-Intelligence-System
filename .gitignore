@@ -1,43 +1,27 @@
-# Python
-__pycache__/
-*.py[cod]
-*$py.class
-*.so
-.Python
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
-*.egg-info/
-.installed.cfg
-*.egg
-
-# Virtual Environment
 venv/
-ENV/
-env/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
 .env
+.env.*
+!.env.example
+.ipynb_checkpoints/
+.pytest_cache/
+*.db
+*.sqlite
+*.sqlite3
+ecommerce-bi-system/data/raw/*.csv
+ecommerce-bi-system/data/*.db
 
-# IDEs
-.idea/
-.vscode/
-*.swp
-*.swo
-
-# Project Specific
-**/data/raw/*.csv
-**/data/processed/*.csv
-**/data/warehouse/*.db
-**/data/warehouse/*.sqlite
-
-# OS
+# Ignore local OS & AI coding tool/agent files
 .DS_Store
 Thumbs.db
+GEMINI.md
+AGENTS.md
+CLAUDE.md
+.gemini/
+.claude/
+.cursor/
+.cursorrules
+.windsurfrules

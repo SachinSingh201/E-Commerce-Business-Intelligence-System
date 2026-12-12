@@ -1,21 +1,46 @@
 document.addEventListener('DOMContentLoaded', function() {
-    const API_URL = 'http://localhost:8000/api';
-    const WS_URL = 'ws://localhost:8000/api/ws';
-    
+    const { API_URL, WS_URL } = window.BI_CONFIG;
     let salesChart = null;
     let categoryChart = null;
+    let paymentChart = null;
+    let lastOrderCount = null;
+
+    function formatBRL(val) {
+        return 'R$ ' + Number(val || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function setWsStatus(connected, text) {
+        const dot = document.getElementById('ws-status-dot');
+        const label = document.getElementById('ws-status-text');
+        if (!dot || !label) return;
+        dot.classList.remove('connected', 'offline');
+        dot.classList.add(connected ? 'connected' : 'offline');
+        label.innerText = text;
+    }
 
     function updateKPIs(data) {
-        document.getElementById('total-revenue').innerText = `$${data.total_revenue.toLocaleString()}`;
-        document.getElementById('total-orders').innerText = data.total_orders.toLocaleString();
-        document.getElementById('total-customers').innerText = data.total_customers.toLocaleString();
-        document.getElementById('avg-order-value').innerText = `$${data.avg_order_value.toFixed(2)}`;
+        const setEl = (id, text) => {
+            const el = document.getElementById(id);
+            if (el) el.innerText = text;
+        };
+        setEl('total-revenue', formatBRL(data.total_revenue));
+        setEl('total-orders', Number(data.total_orders || 0).toLocaleString());
+        setEl('total-customers', Number(data.total_customers || 0).toLocaleString());
+        setEl('total-sellers', Number(data.total_sellers || 0).toLocaleString());
+        setEl('avg-order-value', formatBRL(data.avg_order_value));
+        setEl('on-time-rate', `${Number(data.on_time_delivery_rate || 0).toFixed(1)}%`);
+        setEl('avg-review-score', `${Number(data.avg_review_score || 0).toFixed(2)} / 5.0`);
+        setEl('repeat-rate', `${Number(data.repeat_customer_rate || 0).toFixed(1)}%`);
     }
 
     function fetchKPIs() {
         fetch(`${API_URL}/dashboard/summary`)
-            .then(response => response.json())
-            .then(updateKPIs);
+            .then(r => r.json())
+            .then(data => {
+                lastOrderCount = data.total_orders;
+                updateKPIs(data);
+            })
+            .catch(err => console.error('Failed to load KPIs:', err));
     }
 
     function fetchSalesData() {
@@ -23,144 +48,150 @@ document.addEventListener('DOMContentLoaded', function() {
             fetch(`${API_URL}/sales/monthly`).then(r => r.json()),
             fetch(`${API_URL}/forecast/?periods=90`).then(r => r.json())
         ]).then(([historical, forecast]) => {
-            const ctx = document.getElementById('salesChart').getContext('2d');
-            
+            const canvas = document.getElementById('salesChart');
+            if (!canvas) return;
+
             const forecastedMonths = {};
-            forecast.forEach(f => {
-                const month = new Date(f.ds).toISOString().substring(0, 7);
+            forecast.filter(f => f.is_forecast).forEach(f => {
+                const month = f.ds.substring(0, 7);
                 forecastedMonths[month] = (forecastedMonths[month] || 0) + f.yhat;
             });
 
-            const labels = [...historical.map(h => h.month)];
-            const historicalData = [...historical.map(h => h.revenue)];
+            const labels = historical.map(h => h.month);
+            const historicalData = historical.map(h => h.revenue);
             const forecastData = historical.map(() => null);
 
             Object.keys(forecastedMonths).sort().forEach(month => {
-                if (!labels.includes(month)) {
+                const idx = labels.indexOf(month);
+                if (idx === -1) {
                     labels.push(month);
                     historicalData.push(null);
                     forecastData.push(forecastedMonths[month]);
                 } else {
-                    const idx = labels.indexOf(month);
                     forecastData[idx] = forecastedMonths[month];
                 }
             });
 
-            if (salesChart) {
-                salesChart.destroy();
-            }
-
-            salesChart = new Chart(ctx, {
+            if (salesChart) salesChart.destroy();
+            salesChart = new Chart(canvas.getContext('2d'), {
                 type: 'line',
                 data: {
-                    labels: labels,
+                    labels,
                     datasets: [
                         {
-                            label: 'Historical Revenue',
+                            label: 'Historical GMV',
                             data: historicalData,
-                            borderColor: 'rgb(75, 192, 192)',
-                            backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                            borderColor: '#0ea5e9',
+                            backgroundColor: 'rgba(14, 165, 233, 0.14)',
                             fill: true,
-                            tension: 0.1
+                            tension: 0.2
                         },
                         {
-                            label: 'Forecasted Revenue',
+                            label: 'Prophet Forecast',
                             data: forecastData,
-                            borderColor: 'rgb(255, 99, 132)',
-                            borderDash: [5, 5],
+                            borderColor: '#ef4444',
+                            borderDash: [6, 4],
                             fill: false,
-                            tension: 0.1
+                            tension: 0.2
                         }
                     ]
                 },
                 options: {
                     responsive: true,
-                    animation: {
-                        duration: 500 // Smooth transition
-                    },
-                    scales: {
-                        y: {
-                            beginAtZero: true
-                        }
-                    }
+                    scales: { y: { beginAtZero: true } }
                 }
             });
-        });
+        }).catch(err => console.error('Failed to load sales chart:', err));
     }
 
     function fetchCategoryData() {
         fetch(`${API_URL}/sales/category`)
-            .then(response => response.json())
+            .then(r => r.json())
             .then(data => {
-                const ctx = document.getElementById('categoryChart').getContext('2d');
-                
-                if (categoryChart) {
-                    categoryChart.destroy();
-                }
-
-                categoryChart = new Chart(ctx, {
-                    type: 'pie',
+                const canvas = document.getElementById('categoryChart');
+                if (!canvas) return;
+                if (categoryChart) categoryChart.destroy();
+                categoryChart = new Chart(canvas.getContext('2d'), {
+                    type: 'doughnut',
                     data: {
                         labels: data.map(item => item.category),
                         datasets: [{
                             data: data.map(item => item.revenue),
                             backgroundColor: [
-                                'rgb(255, 99, 132)',
-                                'rgb(54, 162, 235)',
-                                'rgb(255, 205, 86)',
-                                'rgb(75, 192, 192)',
-                                'rgb(153, 102, 255)',
-                                'rgb(255, 159, 64)',
-                                'rgb(201, 203, 207)',
-                                'rgb(255, 99, 132)',
-                                'rgb(54, 162, 235)',
-                                'rgb(255, 205, 86)'
+                                '#2563eb', '#0ea5e9', '#10b981', '#f59e0b', '#ef4444',
+                                '#8b5cf6', '#ec4899', '#14b8a6', '#f97316', '#64748b'
                             ]
                         }]
                     },
                     options: {
                         responsive: true,
-                        animation: {
-                            duration: 500
-                        }
+                        plugins: { legend: { position: 'bottom', labels: { boxWidth: 12 } } }
                     }
                 });
-            });
+            }).catch(err => console.error('Failed to load categories:', err));
     }
 
-    // Initial Load
-    fetchKPIs();
-    fetchSalesData();
-    fetchCategoryData();
+    function fetchPaymentData() {
+        fetch(`${API_URL}/sales/payments`)
+            .then(r => r.json())
+            .then(data => {
+                const canvas = document.getElementById('paymentChart');
+                if (!canvas) return;
+                if (paymentChart) paymentChart.destroy();
+                paymentChart = new Chart(canvas.getContext('2d'), {
+                    type: 'bar',
+                    data: {
+                        labels: data.map(item => `${item.payment_type} (${item.avg_installments}x avg)`),
+                        datasets: [{
+                            label: 'Total Payment Volume (R$)',
+                            data: data.map(item => item.total_value),
+                            backgroundColor: ['#2563eb', '#10b981', '#f59e0b', '#8b5cf6', '#94a3b8']
+                        }]
+                    },
+                    options: {
+                        indexAxis: 'y',
+                        responsive: true,
+                        plugins: { legend: { display: false } }
+                    }
+                });
+            }).catch(err => console.error('Failed to load payments:', err));
+    }
 
-    // WebSocket for Real-time Updates
+    function refreshAllCharts() {
+        fetchKPIs();
+        fetchSalesData();
+        fetchCategoryData();
+        fetchPaymentData();
+    }
+
+    const refreshBtn = document.getElementById('refresh-dashboard-btn');
+    if (refreshBtn) {
+        refreshBtn.addEventListener('click', refreshAllCharts);
+    }
+
+    refreshAllCharts();
+
     function connectWebSocket() {
         const socket = new WebSocket(WS_URL);
-
-        socket.onopen = function() {
-            console.log("Connected to Real-time Data Stream");
-        };
-
-        socket.onmessage = function(event) {
+        socket.onopen = () => setWsStatus(true, 'Live Stream Connected');
+        socket.onmessage = (event) => {
             const message = JSON.parse(event.data);
             if (message.type === 'kpi_update') {
-                console.log("Received data update");
                 updateKPIs(message.data);
-                // Also refresh charts to reflect potential underlying data changes
-                fetchSalesData();
-                fetchCategoryData();
+                // Only refresh heavy charts when order count actually changes
+                if (lastOrderCount !== null && message.data.total_orders !== lastOrderCount) {
+                    lastOrderCount = message.data.total_orders;
+                    fetchSalesData();
+                    fetchCategoryData();
+                    fetchPaymentData();
+                }
             }
         };
-
-        socket.onclose = function() {
-            console.log("Disconnected from Real-time Data Stream. Retrying in 5s...");
+        socket.onclose = () => {
+            setWsStatus(false, 'Stream Reconnecting...');
             setTimeout(connectWebSocket, 5000);
         };
-
-        socket.onerror = function(err) {
-            console.error("WebSocket Error: ", err);
-            socket.close();
-        };
+        socket.onerror = () => socket.close();
     }
 
     connectWebSocket();

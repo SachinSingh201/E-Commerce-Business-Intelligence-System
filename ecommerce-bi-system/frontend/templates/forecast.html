@@ -1,61 +1,87 @@
 {% extends "layout.html" %}
 
 {% block content %}
-<h2>Revenue Forecasting</h2>
-<p class="text-muted">30-day revenue forecast using Facebook Prophet.</p>
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+    <div>
+        <h2 class="mb-1 fw-bold">Revenue Forecasting (Prophet)</h2>
+        <p class="text-muted mb-0">Daily GMV time-series projection with upper/lower uncertainty bands.</p>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+        <label for="forecast-horizon" class="form-label mb-0 small text-muted">Horizon:</label>
+        <select id="forecast-horizon" class="form-select form-select-sm" style="width: auto;">
+            <option value="30" selected>30 Days</option>
+            <option value="60">60 Days</option>
+            <option value="90">90 Days</option>
+        </select>
+    </div>
+</div>
 
-<div class="card">
+<div class="card panel-card">
     <div class="card-body">
-        <canvas id="forecastChart"></canvas>
+        <canvas id="forecastChart" height="110"></canvas>
     </div>
 </div>
 
 <script>
-    document.addEventListener('DOMContentLoaded', function() {
-        const API_URL = 'http://localhost:8000/api';
-        
-        if (window.location.pathname === '/forecast') {
-            fetch(`${API_URL}/forecast/?periods=30`)
-                .then(response => response.json())
-                .then(data => {
-                    const ctx = document.getElementById('forecastChart').getContext('2d');
-                    new Chart(ctx, {
-                        type: 'line',
-                        data: {
-                            labels: data.map(item => new Date(item.ds).toLocaleDateString()),
-                            datasets: [
-                                {
-                                    label: 'Forecasted Revenue',
-                                    data: data.map(item => item.yhat),
-                                    borderColor: 'rgb(255, 99, 132)',
-                                    fill: false
-                                },
-                                {
-                                    label: 'Upper Bound',
-                                    data: data.map(item => item.yhat_upper),
-                                    borderColor: 'rgba(255, 99, 132, 0.2)',
-                                    fill: '+1',
-                                    backgroundColor: 'rgba(255, 99, 132, 0.1)'
-                                },
-                                {
-                                    label: 'Lower Bound',
-                                    data: data.map(item => item.yhat_lower),
-                                    borderColor: 'rgba(255, 99, 132, 0.2)',
-                                    fill: false
-                                }
-                            ]
-                        },
-                        options: {
-                            responsive: true,
-                            plugins: {
-                                filler: {
-                                    propagate: true
-                                }
+document.addEventListener('DOMContentLoaded', function() {
+    const API_URL = window.BI_CONFIG.API_URL;
+    const horizonSelect = document.getElementById('forecast-horizon');
+    let forecastChart = null;
+
+    function loadForecast(periods) {
+        fetch(`${API_URL}/forecast/?periods=${periods}`)
+            .then(r => r.json())
+            .then(data => {
+                const ctx = document.getElementById('forecastChart').getContext('2d');
+                if (forecastChart) forecastChart.destroy();
+                forecastChart = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: data.map(d => d.ds),
+                        datasets: [
+                            {
+                                label: 'Actual Revenue',
+                                data: data.map(d => d.actual),
+                                borderColor: '#0ea5e9',
+                                backgroundColor: 'rgba(14, 165, 233, 0.15)',
+                                tension: 0.2,
+                                spanGaps: false
+                            },
+                            {
+                                label: 'Prophet Forecast (yhat)',
+                                data: data.map(d => d.yhat),
+                                borderColor: '#ef4444',
+                                borderDash: [5, 4],
+                                tension: 0.2,
+                                fill: false
+                            },
+                            {
+                                label: 'Upper Bound',
+                                data: data.map(d => d.yhat_upper),
+                                borderColor: 'rgba(239, 68, 68, 0.2)',
+                                backgroundColor: 'rgba(239, 68, 68, 0.08)',
+                                fill: '+1',
+                                pointRadius: 0
+                            },
+                            {
+                                label: 'Lower Bound',
+                                data: data.map(d => d.yhat_lower),
+                                borderColor: 'rgba(239, 68, 68, 0.2)',
+                                fill: false,
+                                pointRadius: 0
                             }
-                        }
-                    });
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        scales: { y: { beginAtZero: true } }
+                    }
                 });
-        }
-    });
+            });
+    }
+
+    horizonSelect.addEventListener('change', () => loadForecast(horizonSelect.value));
+    loadForecast(horizonSelect.value);
+});
 </script>
 {% endblock %}

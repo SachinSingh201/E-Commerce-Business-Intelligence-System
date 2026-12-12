@@ -1,12 +1,19 @@
-import psycopg2
+from pathlib import Path
+import sys
+from sqlalchemy import text
 
-conn = psycopg2.connect(
-    host="localhost",
-    database="your_db_name",
-    user="your_username",
-    password="your_password"
-)
+BACKEND_DIR = Path(__file__).resolve().parents[1]
+if str(BACKEND_DIR) not in sys.path:
+    sys.path.insert(0, str(BACKEND_DIR))
 
-print("Database Connected Successfully!")
+from app.core.database import engine  # noqa: E402
 
-conn.close()
+
+def main():
+    with engine.connect() as conn:
+        conn.execute(text("SELECT 1"))
+    print(f"Database connected successfully ({engine.dialect.name})!")
+
+
+if __name__ == "__main__":
+    main()

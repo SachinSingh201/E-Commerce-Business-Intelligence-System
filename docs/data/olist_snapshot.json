@@ -1,0 +1,3363 @@
+{
+  "meta": {
+    "company": "Olist Brazil Marketplace",
+    "dataset": "Olist Brazilian E-Commerce Public Dataset (9 relational CSVs)",
+    "source": "Precomputed real-data snapshot (connect Oracle Cloud API for live DB + WebSocket mode)"
+  },
+  "kpis": {
+    "total_revenue": 16008872.12,
+    "total_orders": 99441,
+    "total_customers": 96096,
+    "total_sellers": 3095,
+    "avg_order_value": 160.99,
+    "avg_review_score": 4.09,
+    "on_time_delivery_rate": 91.89,
+    "repeat_customer_rate": 3.12
+  },
+  "monthly_sales": [
+    {
+      "month": "2016-09",
+      "revenue": 252.24,
+      "orders": 3
+    },
+    {
+      "month": "2016-10",
+      "revenue": 59090.48,
+      "orders": 324
+    },
+    {
+      "month": "2016-12",
+      "revenue": 19.62,
+      "orders": 1
+    },
+    {
+      "month": "2017-01",
+      "revenue": 138488.04,
+      "orders": 800
+    },
+    {
+      "month": "2017-02",
+      "revenue": 291908.01,
+      "orders": 1780
+    },
+    {
+      "month": "2017-03",
+      "revenue": 449863.6,
+      "orders": 2682
+    },
+    {
+      "month": "2017-04",
+      "revenue": 417788.03,
+      "orders": 2404
+    },
+    {
+      "month": "2017-05",
+      "revenue": 592918.82,
+      "orders": 3700
+    },
+    {
+      "month": "2017-06",
+      "revenue": 511276.38,
+      "orders": 3245
+    },
+    {
+      "month": "2017-07",
+      "revenue": 592382.92,
+      "orders": 4026
+    },
+    {
+      "month": "2017-08",
+      "revenue": 674396.32,
+      "orders": 4331
+    },
+    {
+      "month": "2017-09",
+      "revenue": 727762.45,
+      "orders": 4285
+    },
+    {
+      "month": "2017-10",
+      "revenue": 779677.88,
+      "orders": 4631
+    },
+    {
+      "month": "2017-11",
+      "revenue": 1194882.8,
+      "orders": 7544
+    },
+    {
+      "month": "2017-12",
+      "revenue": 878401.48,
+      "orders": 5673
+    },
+    {
+      "month": "2018-01",
+      "revenue": 1115004.18,
+      "orders": 7269
+    },
+    {
+      "month": "2018-02",
+      "revenue": 992463.34,
+      "orders": 6728
+    },
+    {
+      "month": "2018-03",
+      "revenue": 1159652.12,
+      "orders": 7211
+    },
+    {
+      "month": "2018-04",
+      "revenue": 1160785.48,
+      "orders": 6939
+    },
+    {
+      "month": "2018-05",
+      "revenue": 1153982.15,
+      "orders": 6873
+    },
+    {
+      "month": "2018-06",
+      "revenue": 1023880.5,
+      "orders": 6167
+    },
+    {
+      "month": "2018-07",
+      "revenue": 1066540.75,
+      "orders": 6292
+    },
+    {
+      "month": "2018-08",
+      "revenue": 1022425.32,
+      "orders": 6512
+    },
+    {
+      "month": "2018-09",
+      "revenue": 4439.54,
+      "orders": 16
+    },
+    {
+      "month": "2018-10",
+      "revenue": 589.67,
+      "orders": 4
+    }
+  ],
+  "categories": [
+    {
+      "category": "Health Beauty",
+      "revenue": 1258681.34,
+      "items_sold": 9670
+    },
+    {
+      "category": "Watches Gifts",
+      "revenue": 1205005.68,
+      "items_sold": 5991
+    },
+    {
+      "category": "Bed Bath Table",
+      "revenue": 1036988.68,
+      "items_sold": 11115
+    },
+    {
+      "category": "Sports Leisure",
+      "revenue": 988048.97,
+      "items_sold": 8641
+    },
+    {
+      "category": "Computers Accessories",
+      "revenue": 911954.32,
+      "items_sold": 7827
+    },
+    {
+      "category": "Furniture Decor",
+      "revenue": 729762.49,
+      "items_sold": 8334
+    },
+    {
+      "category": "Cool Stuff",
+      "revenue": 635290.85,
+      "items_sold": 3796
+    },
+    {
+      "category": "Housewares",
+      "revenue": 632248.66,
+      "items_sold": 6964
+    },
+    {
+      "category": "Auto",
+      "revenue": 592720.11,
+      "items_sold": 4235
+    },
+    {
+      "category": "Garden Tools",
+      "revenue": 485256.46,
+      "items_sold": 4347
+    }
+  ],
+  "payments": [
+    {
+      "payment_type": "Credit Card",
+      "total_value": 12542084.19,
+      "transactions": 76795,
+      "avg_installments": 3.5
+    },
+    {
+      "payment_type": "Boleto",
+      "total_value": 2869361.27,
+      "transactions": 19784,
+      "avg_installments": 1.0
+    },
+    {
+      "payment_type": "Voucher",
+      "total_value": 379436.87,
+      "transactions": 5775,
+      "avg_installments": 1.0
+    },
+    {
+      "payment_type": "Debit Card",
+      "total_value": 217989.79,
+      "transactions": 1529,
+      "avg_installments": 1.0
+    },
+    {
+      "payment_type": "Not Defined",
+      "total_value": 0.0,
+      "transactions": 3,
+      "avg_installments": 1.0
+    }
+  ],
+  "sellers": [
+    {
+      "seller_id": "4869f7a5dfa277a7dca6462dcf3b52b2",
+      "seller_city": "Guariba",
+      "seller_state": "SP",
+      "orders": 1132,
+      "items_sold": 1156,
+      "gmv": 229472.63,
+      "freight_ratio": 8.8,
+      "avg_review_score": 4.12,
+      "on_time_rate": 88.4
+    },
+    {
+      "seller_id": "53243585a1d6dc2643021fd1853d8905",
+      "seller_city": "Lauro De Freitas",
+      "seller_state": "BA",
+      "orders": 358,
+      "items_sold": 410,
+      "gmv": 222776.05,
+      "freight_ratio": 5.9,
+      "avg_review_score": 4.08,
+      "on_time_rate": 96.0
+    },
+    {
+      "seller_id": "4a3ca9315b744ce9f8e9374361493884",
+      "seller_city": "Ibitinga",
+      "seller_state": "SP",
+      "orders": 1806,
+      "items_sold": 2009,
+      "gmv": 202999.12,
+      "freight_ratio": 17.5,
+      "avg_review_score": 3.8,
+      "on_time_rate": 89.0
+    },
+    {
+      "seller_id": "fa1c13f2614d7b5c4749cbc52fecda94",
+      "seller_city": "Sumare",
+      "seller_state": "SP",
+      "orders": 585,
+      "items_sold": 586,
+      "gmv": 194042.03,
+      "freight_ratio": 5.2,
+      "avg_review_score": 4.34,
+      "on_time_rate": 89.8
+    },
+    {
+      "seller_id": "7c67e1448b00f6e969d365cea6b010ab",
+      "seller_city": "Itaquaquecetuba",
+      "seller_state": "SP",
+      "orders": 982,
+      "items_sold": 1375,
+      "gmv": 189417.67,
+      "freight_ratio": 27.4,
+      "avg_review_score": 3.35,
+      "on_time_rate": 90.4
+    },
+    {
+      "seller_id": "7e93a43ef30c4f03f38b393420bc753a",
+      "seller_city": "Barueri",
+      "seller_state": "SP",
+      "orders": 336,
+      "items_sold": 340,
+      "gmv": 176431.87,
+      "freight_ratio": 3.6,
+      "avg_review_score": 4.21,
+      "on_time_rate": 94.4
+    },
+    {
+      "seller_id": "da8622b14eb17ae2831f4ac5b9dab84a",
+      "seller_city": "Piracicaba",
+      "seller_state": "SP",
+      "orders": 1314,
+      "items_sold": 1574,
+      "gmv": 162723.37,
+      "freight_ratio": 15.6,
+      "avg_review_score": 4.07,
+      "on_time_rate": 92.7
+    },
+    {
+      "seller_id": "7a67c85e85bb2ce8582c35f2203ad736",
+      "seller_city": "Sao Paulo",
+      "seller_state": "SP",
+      "orders": 1160,
+      "items_sold": 1175,
+      "gmv": 142325.49,
+      "freight_ratio": 14.7,
+      "avg_review_score": 4.23,
+      "on_time_rate": 94.1
+    },
+    {
+      "seller_id": "1025f0e2d44d7041d6cf58b6550e0bfa",
+      "seller_city": "Sao Paulo",
+      "seller_state": "SP",
+      "orders": 915,
+      "items_sold": 1443,
+      "gmv": 140513.14,
+      "freight_ratio": 24.3,
+      "avg_review_score": 3.85,
+      "on_time_rate": 90.9
+    },
+    {
+      "seller_id": "955fee9216a65b617aa5c0531780ce60",
+      "seller_city": "Sao Paulo",
+      "seller_state": "SP",
+      "orders": 1287,
+      "items_sold": 1501,
+      "gmv": 135241.7,
+      "freight_ratio": 18.8,
+      "avg_review_score": 4.05,
+      "on_time_rate": 91.9
+    },
+    {
+      "seller_id": "46dc3b2cc0980fb8ec44634e21d2718e",
+      "seller_city": "Rio De Janeiro",
+      "seller_state": "RJ",
+      "orders": 521,
+      "items_sold": 542,
+      "gmv": 128111.19,
+      "freight_ratio": 9.2,
+      "avg_review_score": 4.18,
+      "on_time_rate": 93.7
+    },
+    {
+      "seller_id": "6560211a19b47992c3666cc44a7e94c0",
+      "seller_city": "Sao Paulo",
+      "seller_state": "SP",
+      "orders": 1854,
+      "items_sold": 2039,
+      "gmv": 123585.82,
+      "freight_ratio": 22.7,
+      "avg_review_score": 3.91,
+      "on_time_rate": 93.8
+    },
+    {
+      "seller_id": "620c87c171fb2a6dd6e8bb4dec959fc6",
+      "seller_city": "Petropolis",
+      "seller_state": "RJ",
+      "orders": 740,
+      "items_sold": 804,
+      "gmv": 115283.9,
+      "freight_ratio": 12.3,
+      "avg_review_score": 4.22,
+      "on_time_rate": 90.5
+    },
+    {
+      "seller_id": "7d13fca15225358621be4086e1eb0964",
+      "seller_city": "Ribeirao Preto",
+      "seller_state": "SP",
+      "orders": 565,
+      "items_sold": 578,
+      "gmv": 113628.97,
+      "freight_ratio": 7.6,
+      "avg_review_score": 4.0,
+      "on_time_rate": 88.1
+    },
+    {
+      "seller_id": "5dceca129747e92ff8ef7a997dc4f8ca",
+      "seller_city": "Santa Barbara D\u00b4Oeste",
+      "seller_state": "SP",
+      "orders": 325,
+      "items_sold": 346,
+      "gmv": 112155.53,
+      "freight_ratio": 12.2,
+      "avg_review_score": 3.99,
+      "on_time_rate": 94.2
+    }
+  ],
+  "geo": [
+    {
+      "state": "SP",
+      "state_name": "Sao Paulo",
+      "lat": -23.1912,
+      "lng": -47.0538,
+      "orders": 41745,
+      "revenue": 5998226.96,
+      "avg_order_value": 143.69,
+      "avg_delivery_days": 8.8,
+      "late_rate": 5.8
+    },
+    {
+      "state": "RJ",
+      "state_name": "Rio de Janeiro",
+      "lat": -22.6231,
+      "lng": -43.1895,
+      "orders": 12852,
+      "revenue": 2144379.69,
+      "avg_order_value": 166.85,
+      "avg_delivery_days": 15.4,
+      "late_rate": 13.5
+    },
+    {
+      "state": "MG",
+      "state_name": "Minas Gerais",
+      "lat": -19.7681,
+      "lng": -44.2536,
+      "orders": 11635,
+      "revenue": 1872257.26,
+      "avg_order_value": 160.92,
+      "avg_delivery_days": 12.0,
+      "late_rate": 5.5
+    },
+    {
+      "state": "RS",
+      "state_name": "Rio Grande do Sul",
+      "lat": -29.4054,
+      "lng": -51.9955,
+      "orders": 5466,
+      "revenue": 890898.54,
+      "avg_order_value": 162.99,
+      "avg_delivery_days": 15.3,
+      "late_rate": 7.0
+    },
+    {
+      "state": "PR",
+      "state_name": "Parana",
+      "lat": -24.5176,
+      "lng": -51.1392,
+      "orders": 5045,
+      "revenue": 811156.38,
+      "avg_order_value": 160.78,
+      "avg_delivery_days": 12.0,
+      "late_rate": 5.0
+    },
+    {
+      "state": "SC",
+      "state_name": "Santa Catarina",
+      "lat": -27.2338,
+      "lng": -49.9653,
+      "orders": 3637,
+      "revenue": 623086.43,
+      "avg_order_value": 171.32,
+      "avg_delivery_days": 14.9,
+      "late_rate": 9.7
+    },
+    {
+      "state": "BA",
+      "state_name": "Bahia",
+      "lat": -12.9899,
+      "lng": -39.6156,
+      "orders": 3380,
+      "revenue": 616645.82,
+      "avg_order_value": 182.44,
+      "avg_delivery_days": 19.3,
+      "late_rate": 14.1
+    },
+    {
+      "state": "DF",
+      "state_name": "Distrito Federal",
+      "lat": -15.7906,
+      "lng": -48.0412,
+      "orders": 2140,
+      "revenue": 355141.08,
+      "avg_order_value": 165.95,
+      "avg_delivery_days": 12.9,
+      "late_rate": 6.9
+    },
+    {
+      "state": "GO",
+      "state_name": "Goias",
+      "lat": -16.5444,
+      "lng": -49.274,
+      "orders": 2020,
+      "revenue": 350092.31,
+      "avg_order_value": 173.31,
+      "avg_delivery_days": 15.6,
+      "late_rate": 8.2
+    },
+    {
+      "state": "ES",
+      "state_name": "Espirito Santo",
+      "lat": -19.9014,
+      "lng": -40.692,
+      "orders": 2033,
+      "revenue": 325967.55,
+      "avg_order_value": 160.34,
+      "avg_delivery_days": 15.8,
+      "late_rate": 12.1
+    },
+    {
+      "state": "PE",
+      "state_name": "Pernambuco",
+      "lat": -8.2571,
+      "lng": -35.9468,
+      "orders": 1652,
+      "revenue": 324850.44,
+      "avg_order_value": 196.64,
+      "avg_delivery_days": 18.4,
+      "late_rate": 10.9
+    },
+    {
+      "state": "CE",
+      "state_name": "Ceara",
+      "lat": -4.6282,
+      "lng": -39.1245,
+      "orders": 1336,
+      "revenue": 279464.03,
+      "avg_order_value": 209.18,
+      "avg_delivery_days": 21.1,
+      "late_rate": 15.1
+    },
+    {
+      "state": "PA",
+      "state_name": "Para",
+      "lat": -2.5515,
+      "lng": -49.3476,
+      "orders": 975,
+      "revenue": 218295.85,
+      "avg_order_value": 223.89,
+      "avg_delivery_days": 23.7,
+      "late_rate": 12.3
+    },
+    {
+      "state": "MT",
+      "state_name": "Mato Grosso",
+      "lat": -14.2422,
+      "lng": -55.431,
+      "orders": 907,
+      "revenue": 187029.29,
+      "avg_order_value": 206.21,
+      "avg_delivery_days": 18.0,
+      "late_rate": 6.7
+    },
+    {
+      "state": "MA",
+      "state_name": "Maranhao",
+      "lat": -3.9752,
+      "lng": -44.8271,
+      "orders": 747,
+      "revenue": 152523.02,
+      "avg_order_value": 204.18,
+      "avg_delivery_days": 21.6,
+      "late_rate": 19.6
+    },
+    {
+      "state": "PB",
+      "state_name": "Paraiba",
+      "lat": -7.0537,
+      "lng": -36.1895,
+      "orders": 536,
+      "revenue": 141545.72,
+      "avg_order_value": 264.08,
+      "avg_delivery_days": 20.5,
+      "late_rate": 11.4
+    },
+    {
+      "state": "MS",
+      "state_name": "Mato Grosso do Sul",
+      "lat": -21.0338,
+      "lng": -54.5875,
+      "orders": 715,
+      "revenue": 137534.84,
+      "avg_order_value": 192.36,
+      "avg_delivery_days": 15.6,
+      "late_rate": 11.4
+    },
+    {
+      "state": "PI",
+      "state_name": "Piaui",
+      "lat": -6.1183,
+      "lng": -42.4589,
+      "orders": 495,
+      "revenue": 108523.97,
+      "avg_order_value": 219.24,
+      "avg_delivery_days": 19.4,
+      "late_rate": 16.5
+    },
+    {
+      "state": "RN",
+      "state_name": "Rio Grande do Norte",
+      "lat": -5.8646,
+      "lng": -36.2331,
+      "orders": 485,
+      "revenue": 102718.13,
+      "avg_order_value": 211.79,
+      "avg_delivery_days": 19.7,
+      "late_rate": 12.1
+    },
+    {
+      "state": "AL",
+      "state_name": "Alagoas",
+      "lat": -9.5758,
+      "lng": -36.2914,
+      "orders": 413,
+      "revenue": 96962.06,
+      "avg_order_value": 234.77,
+      "avg_delivery_days": 24.7,
+      "late_rate": 24.3
+    },
+    {
+      "state": "SE",
+      "state_name": "Sergipe",
+      "lat": -10.7604,
+      "lng": -37.2022,
+      "orders": 350,
+      "revenue": 75246.25,
+      "avg_order_value": 214.99,
+      "avg_delivery_days": 21.4,
+      "late_rate": 14.8
+    },
+    {
+      "state": "TO",
+      "state_name": "Tocantins",
+      "lat": -9.4081,
+      "lng": -48.2936,
+      "orders": 280,
+      "revenue": 61485.33,
+      "avg_order_value": 219.59,
+      "avg_delivery_days": 17.3,
+      "late_rate": 11.9
+    },
+    {
+      "state": "RO",
+      "state_name": "Rondonia",
+      "lat": -10.6354,
+      "lng": -62.5691,
+      "orders": 253,
+      "revenue": 60866.2,
+      "avg_order_value": 240.58,
+      "avg_delivery_days": 19.3,
+      "late_rate": 2.8
+    },
+    {
+      "state": "AM",
+      "state_name": "Amazonas",
+      "lat": -3.463,
+      "lng": -61.3516,
+      "orders": 148,
+      "revenue": 27966.93,
+      "avg_order_value": 188.97,
+      "avg_delivery_days": 26.6,
+      "late_rate": 4.0
+    },
+    {
+      "state": "AC",
+      "state_name": "Acre",
+      "lat": -9.9935,
+      "lng": -68.2823,
+      "orders": 81,
+      "revenue": 19680.62,
+      "avg_order_value": 242.97,
+      "avg_delivery_days": 20.8,
+      "late_rate": 3.6
+    },
+    {
+      "state": "AP",
+      "state_name": "Amapa",
+      "lat": -0.2303,
+      "lng": -51.3497,
+      "orders": 68,
+      "revenue": 16262.8,
+      "avg_order_value": 239.16,
+      "avg_delivery_days": 27.1,
+      "late_rate": 4.3
+    },
+    {
+      "state": "RR",
+      "state_name": "Roraima",
+      "lat": 2.6013,
+      "lng": -60.6092,
+      "orders": 46,
+      "revenue": 10064.62,
+      "avg_order_value": 218.8,
+      "avg_delivery_days": 29.4,
+      "late_rate": 12.2
+    }
+  ],
+  "delivery_sla": [
+    {
+      "bucket": "Early (>3d early)",
+      "orders": 83927,
+      "share_pct": 87.1,
+      "avg_review_score": 4.3
+    },
+    {
+      "bucket": "On Time (0-3d early)",
+      "orders": 4731,
+      "share_pct": 4.9,
+      "avg_review_score": 4.13
+    },
+    {
+      "bucket": "Slightly Late (1-5d)",
+      "orders": 3584,
+      "share_pct": 3.7,
+      "avg_review_score": 3.46
+    },
+    {
+      "bucket": "Severely Late (>5d)",
+      "orders": 4117,
+      "share_pct": 4.3,
+      "avg_review_score": 1.79
+    }
+  ],
+  "segmentation": {
+    "summary": [
+      {
+        "cluster": 3,
+        "segment": "Potential Loyalists",
+        "customer_count": 28869,
+        "share_pct": 30.0,
+        "avg_recency": 334.0,
+        "avg_frequency": 1.0,
+        "avg_monetary": 321.1,
+        "total_revenue": 9269965.53
+      },
+      {
+        "cluster": 2,
+        "segment": "Champions",
+        "customer_count": 2997,
+        "share_pct": 3.1,
+        "avg_recency": 268.2,
+        "avg_frequency": 2.12,
+        "avg_monetary": 314.99,
+        "total_revenue": 944022.71
+      },
+      {
+        "cluster": 0,
+        "segment": "Loyal Customers",
+        "customer_count": 25155,
+        "share_pct": 26.2,
+        "avg_recency": 115.0,
+        "avg_frequency": 1.0,
+        "avg_monetary": 122.29,
+        "total_revenue": 3076156.55
+      },
+      {
+        "cluster": 1,
+        "segment": "At Risk",
+        "customer_count": 39074,
+        "share_pct": 40.7,
+        "avg_recency": 366.2,
+        "avg_frequency": 1.0,
+        "avg_monetary": 69.58,
+        "total_revenue": 2718727.33
+      }
+    ],
+    "customers": [
+      {
+        "customer_id": "0a0a92112bd4c708ca5fde585afaa872",
+        "recency": 383,
+        "frequency": 1,
+        "monetary": 13664.08,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "46450c74a0d8c5ca9395da1daac6c120",
+        "recency": 60,
+        "frequency": 3,
+        "monetary": 9553.02,
+        "cluster": 2,
+        "segment": "Champions"
+      },
+      {
+        "customer_id": "da122df9eeddfedc1dc1f5349a1a690c",
+        "recency": 564,
+        "frequency": 2,
+        "monetary": 7571.63,
+        "cluster": 2,
+        "segment": "Champions"
+      },
+      {
+        "customer_id": "763c8b1c9c68a0229c42c9fc6f662b93",
+        "recency": 94,
+        "frequency": 1,
+        "monetary": 7274.88,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "dc4802a71eae9be1dd28f5d788ceb526",
+        "recency": 611,
+        "frequency": 1,
+        "monetary": 6929.31,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "459bef486812aa25204be022145caa62",
+        "recency": 83,
+        "frequency": 1,
+        "monetary": 6922.21,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "ff4159b92c40ebe40454e3e6a7c35ed6",
+        "recency": 510,
+        "frequency": 1,
+        "monetary": 6726.66,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "4007669dec559734d6f53e029e360987",
+        "recency": 327,
+        "frequency": 1,
+        "monetary": 6081.54,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "5d0a2980b292d049061542014e8960bf",
+        "recency": 97,
+        "frequency": 1,
+        "monetary": 4809.44,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "eebb5dda148d3893cdaf5b5ca3040ccb",
+        "recency": 546,
+        "frequency": 1,
+        "monetary": 4764.34,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "48e1ac109decbb87765a3eade6854098",
+        "recency": 117,
+        "frequency": 1,
+        "monetary": 4681.78,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "c8460e4251689ba205045f3ea17884a1",
+        "recency": 70,
+        "frequency": 4,
+        "monetary": 4655.91,
+        "cluster": 2,
+        "segment": "Champions"
+      },
+      {
+        "customer_id": "edde2314c6c30e864a128ac95d6b2112",
+        "recency": 74,
+        "frequency": 1,
+        "monetary": 4513.32,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "a229eba70ec1c2abef51f04987deb7a5",
+        "recency": 138,
+        "frequency": 1,
+        "monetary": 4445.5,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "edf81e1f3070b9dac83ec83dacdbb9bc",
+        "recency": 546,
+        "frequency": 1,
+        "monetary": 4194.76,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "fa562ef24d41361e476e748681810e1e",
+        "recency": 202,
+        "frequency": 1,
+        "monetary": 4175.26,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "ca27f3dac28fb1063faddd424c9d95fa",
+        "recency": 80,
+        "frequency": 1,
+        "monetary": 4163.51,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "055ec572ac7f3c7bdd04a183830ebe59",
+        "recency": 455,
+        "frequency": 2,
+        "monetary": 4053.08,
+        "cluster": 2,
+        "segment": "Champions"
+      },
+      {
+        "customer_id": "5e713be0853d8986528d7869a0811d2b",
+        "recency": 619,
+        "frequency": 1,
+        "monetary": 4042.74,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "58483a1c055dfb600f57c5b867174542",
+        "recency": 134,
+        "frequency": 1,
+        "monetary": 4034.44,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "011875f0176909c5cf0b14a9138bb691",
+        "recency": 577,
+        "frequency": 1,
+        "monetary": 4016.91,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "f0767ae738c3d90e7b737d7b8b8bb4d1",
+        "recency": 156,
+        "frequency": 1,
+        "monetary": 3979.55,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "bc5e25094a7d51b6aee35236572e64f4",
+        "recency": 264,
+        "frequency": 1,
+        "monetary": 3826.8,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "3fec1a05177762f279472253113d568a",
+        "recency": 210,
+        "frequency": 1,
+        "monetary": 3792.59,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "5aad27a7b4f74b1c3389d56c74db1057",
+        "recency": 595,
+        "frequency": 1,
+        "monetary": 3782.19,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "5d09b0d82126457e2a8ebfb9c9a1ffc4",
+        "recency": 614,
+        "frequency": 1,
+        "monetary": 3736.22,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "931eabdf0636b8fd60369a8d759917d6",
+        "recency": 525,
+        "frequency": 1,
+        "monetary": 3666.42,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "03796b63235e0e0a299084988c662c7e",
+        "recency": 602,
+        "frequency": 1,
+        "monetary": 3602.47,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "59d66d72939bc9497e19d89c61a96d5f",
+        "recency": 432,
+        "frequency": 2,
+        "monetary": 3559.99,
+        "cluster": 2,
+        "segment": "Champions"
+      },
+      {
+        "customer_id": "2c3b08cf3584d8c0a81d9618a73aa219",
+        "recency": 191,
+        "frequency": 1,
+        "monetary": 3526.46,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "95a744604de66a2e40e18086e69be4f2",
+        "recency": 103,
+        "frequency": 1,
+        "monetary": 3406.47,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "76a08544f95591acec0d4c976054c459",
+        "recency": 248,
+        "frequency": 1,
+        "monetary": 3358.24,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "ce3fe361f9e68bf0a813baaae1334d01",
+        "recency": 63,
+        "frequency": 1,
+        "monetary": 3351.35,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "7a96eb0a685f5c19b7dad29fc802aa64",
+        "recency": 304,
+        "frequency": 1,
+        "monetary": 3297.4,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "9b11e010850a4045d2da80c7783fdbd1",
+        "recency": 132,
+        "frequency": 1,
+        "monetary": 3256.14,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "adfa1cab2b2c8706db21bb13c0a1beb1",
+        "recency": 137,
+        "frequency": 1,
+        "monetary": 3242.84,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "bbeb907759ef5fc169099af3c88d535d",
+        "recency": 173,
+        "frequency": 1,
+        "monetary": 3209.72,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "1b76903617af13189607a36b0469f6f3",
+        "recency": 148,
+        "frequency": 1,
+        "monetary": 3195.73,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "6f00d356a4be20527662aaf12116baab",
+        "recency": 330,
+        "frequency": 1,
+        "monetary": 3184.55,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "53fb3435773a4690e56010b169ee2820",
+        "recency": 250,
+        "frequency": 1,
+        "monetary": 3155.82,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "c6111f70f40b3420e387493c627c27fa",
+        "recency": 372,
+        "frequency": 1,
+        "monetary": 3126.5,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "895617ab63a9ad8881d9470f7427cd25",
+        "recency": 376,
+        "frequency": 1,
+        "monetary": 3126.5,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "be825ddd3b40db3f91bf05b4e9435d56",
+        "recency": 127,
+        "frequency": 1,
+        "monetary": 3122.72,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "f886a3f43af9ac928fbb4b56436c528c",
+        "recency": 63,
+        "frequency": 1,
+        "monetary": 3076.13,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "58c1b085b54c03a1f1ab5f13d64c2b1c",
+        "recency": 395,
+        "frequency": 2,
+        "monetary": 3064.72,
+        "cluster": 2,
+        "segment": "Champions"
+      },
+      {
+        "customer_id": "ff0ae98646e7bbb41cf0f0d3991fef98",
+        "recency": 498,
+        "frequency": 1,
+        "monetary": 3048.27,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "0f75637a7e2f7b6ae43665d1f7d0ca5d",
+        "recency": 587,
+        "frequency": 1,
+        "monetary": 3044.12,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "2ae8173a688e326821403a5b7a6858c2",
+        "recency": 575,
+        "frequency": 1,
+        "monetary": 3042.36,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "6172bd5b7f52ade8c6c4548b448ff54f",
+        "recency": 468,
+        "frequency": 1,
+        "monetary": 3041.73,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "ea984b06b18cc6905bc2f9b0a3d1c986",
+        "recency": 569,
+        "frequency": 1,
+        "monetary": 3024.08,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "ef8d54b3797ea4db1d63f0ced6a906e9",
+        "recency": 181,
+        "frequency": 1,
+        "monetary": 3018.6,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "ee2bb06c1d3f368e92084edefb7e4b57",
+        "recency": 624,
+        "frequency": 1,
+        "monetary": 3016.01,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "ae04948ad7210ea76801b331080e0b3a",
+        "recency": 560,
+        "frequency": 1,
+        "monetary": 3009.53,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "4683ad127301c1bcbd601a30bb22d2ba",
+        "recency": 172,
+        "frequency": 1,
+        "monetary": 3005.06,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "129bfc164612d70a040a844b887dfec5",
+        "recency": 213,
+        "frequency": 1,
+        "monetary": 2960.05,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "d9f8d6be11fb416742c9e35e725303f7",
+        "recency": 331,
+        "frequency": 1,
+        "monetary": 2938.17,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "5599df2eeb9e2e4f377db24e09cb976f",
+        "recency": 350,
+        "frequency": 1,
+        "monetary": 2913.47,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "fff5eb4918b2bf4b2da476788d42051c",
+        "recency": 107,
+        "frequency": 1,
+        "monetary": 2844.96,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "c38b132f1c68c14c0d3b32e66b796eba",
+        "recency": 194,
+        "frequency": 1,
+        "monetary": 2838.22,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "8ad6fdb3d658f916f444aaf55a49bb29",
+        "recency": 141,
+        "frequency": 1,
+        "monetary": 2828.42,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "c21e93b1d7b7a416d0f36fa6ebc1d60a",
+        "recency": 518,
+        "frequency": 1,
+        "monetary": 2827.0,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "25bedfc6317ec4a379ef49b9c1049733",
+        "recency": 172,
+        "frequency": 1,
+        "monetary": 2818.74,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "030a810edeec1ceea314282513023587",
+        "recency": 526,
+        "frequency": 1,
+        "monetary": 2794.5,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "d130666a33d3681209c5c752fe56ee10",
+        "recency": 353,
+        "frequency": 2,
+        "monetary": 2791.52,
+        "cluster": 2,
+        "segment": "Champions"
+      },
+      {
+        "customer_id": "34ff67eb3466a779b2f6b6fd56a3b953",
+        "recency": 138,
+        "frequency": 1,
+        "monetary": 2787.87,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "81d8bf17c9e450228efeedd2603edfaa",
+        "recency": 478,
+        "frequency": 1,
+        "monetary": 2784.16,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "eae0a83d752b1dd32697e0e7b4221656",
+        "recency": 176,
+        "frequency": 2,
+        "monetary": 2783.01,
+        "cluster": 2,
+        "segment": "Champions"
+      },
+      {
+        "customer_id": "acc38a550c42d17125cd25c32a464d26",
+        "recency": 160,
+        "frequency": 1,
+        "monetary": 2759.95,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "ec5d2f91c651ce345616c7035fab6f9d",
+        "recency": 324,
+        "frequency": 1,
+        "monetary": 2759.88,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "1e7097be947ad5d0f7819bdc9d8d7d0e",
+        "recency": 559,
+        "frequency": 1,
+        "monetary": 2751.24,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "0de97ff655abfc142ba6fc83e86bf082",
+        "recency": 318,
+        "frequency": 1,
+        "monetary": 2734.66,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "149b43a4776ea0a773ac75bc58830fb9",
+        "recency": 485,
+        "frequency": 1,
+        "monetary": 2734.11,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "13d9920a16127351540bcd95ad4643c8",
+        "recency": 300,
+        "frequency": 1,
+        "monetary": 2733.63,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "fc54c2c09aee36da48881e5bf37ef795",
+        "recency": 306,
+        "frequency": 1,
+        "monetary": 2732.06,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "5e92460d739e8dd987e279285a1d278c",
+        "recency": 65,
+        "frequency": 1,
+        "monetary": 2713.36,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "f140f377d666848e3712b51a2734d120",
+        "recency": 79,
+        "frequency": 1,
+        "monetary": 2713.36,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "60b2ec19b8c18082cdb5180106a97cb5",
+        "recency": 426,
+        "frequency": 1,
+        "monetary": 2692.82,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "c949c73b1318491d6b5b117acb3e24a4",
+        "recency": 502,
+        "frequency": 1,
+        "monetary": 2681.29,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "bb149f7e7bfee3d984e265d0eae6181b",
+        "recency": 498,
+        "frequency": 1,
+        "monetary": 2681.29,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "212b7cfb2631b23e85a4645a7cba1733",
+        "recency": 149,
+        "frequency": 1,
+        "monetary": 2647.76,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "f44ffa618df5f8a65899275c93b14ae2",
+        "recency": 159,
+        "frequency": 1,
+        "monetary": 2638.64,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "69e4e534ba5e6a8124d132b271923148",
+        "recency": 479,
+        "frequency": 1,
+        "monetary": 2627.09,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "684da9ec00ee25877fe21ce197403d04",
+        "recency": 162,
+        "frequency": 1,
+        "monetary": 2616.0,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "26b5839e505ee33e6a449f7c2c403f99",
+        "recency": 138,
+        "frequency": 1,
+        "monetary": 2607.09,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "7814db11654d2bf3b43bae828b6eee05",
+        "recency": 558,
+        "frequency": 1,
+        "monetary": 2606.01,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "7386ded430d6aeb715a0d087c38a2dfe",
+        "recency": 216,
+        "frequency": 1,
+        "monetary": 2590.61,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "d8f1c3ed0de527caf0a7eceeb025b583",
+        "recency": 577,
+        "frequency": 1,
+        "monetary": 2574.38,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "94c1c602b16a9fdfbc154ef63cfa50f9",
+        "recency": 559,
+        "frequency": 1,
+        "monetary": 2566.9,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "0621cda5f3ee9a2e6f3ae6ebb5fcdbe1",
+        "recency": 151,
+        "frequency": 1,
+        "monetary": 2564.65,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "02ccceb879088a0253e1e46e0200bdb8",
+        "recency": 69,
+        "frequency": 1,
+        "monetary": 2512.53,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "84056c11d63b679a61f195ef043505f4",
+        "recency": 446,
+        "frequency": 1,
+        "monetary": 2487.24,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "575fa0cb05146c256ec1c9d348ec0305",
+        "recency": 433,
+        "frequency": 1,
+        "monetary": 2480.58,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "5dff3703f9d82688ab5a1c92df1e4b18",
+        "recency": 354,
+        "frequency": 1,
+        "monetary": 2467.33,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "bef3ce10ea5715fbcbcbe3b266ee94c5",
+        "recency": 145,
+        "frequency": 1,
+        "monetary": 2467.17,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "0bec90ebca9ff4b2b830950bb052e52d",
+        "recency": 175,
+        "frequency": 1,
+        "monetary": 2457.44,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "8e07cbdbbb24328ece74135e2a81405b",
+        "recency": 68,
+        "frequency": 1,
+        "monetary": 2455.12,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "d3ef55d6de8e4be1d4b905e8169224b5",
+        "recency": 320,
+        "frequency": 1,
+        "monetary": 2452.12,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "d77aa95864ae5b42160937615628723a",
+        "recency": 413,
+        "frequency": 2,
+        "monetary": 2450.1,
+        "cluster": 2,
+        "segment": "Champions"
+      },
+      {
+        "customer_id": "85475e754525d6d222d917dbc8251801",
+        "recency": 80,
+        "frequency": 1,
+        "monetary": 2438.51,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      },
+      {
+        "customer_id": "24c0598e5978021ede868fbf7526544a",
+        "recency": 327,
+        "frequency": 1,
+        "monetary": 2429.68,
+        "cluster": 3,
+        "segment": "Potential Loyalists"
+      }
+    ],
+    "total_customers": 96095
+  },
+  "latest_customers": [
+    {
+      "customer_id": "87ab9fec999db8bd5774917de3cdf01c",
+      "city": "Sorocaba",
+      "state": "SP",
+      "order_time": "2018-10-17 17:30:18",
+      "monetary": 89.71
+    },
+    {
+      "customer_id": "262e1f1e26e92e86375f86840b4ffd63",
+      "city": "Picos",
+      "state": "PI",
+      "order_time": "2018-10-16 20:16:02",
+      "monetary": 222.03
+    },
+    {
+      "customer_id": "af5454198a97379394cacf676e1e96cb",
+      "city": "Registro",
+      "state": "SP",
+      "order_time": "2018-10-03 18:55:29",
+      "monetary": 197.55
+    },
+    {
+      "customer_id": "634420a0ea42302205032ed44ac7fccc",
+      "city": "Pirai",
+      "state": "RJ",
+      "order_time": "2018-10-01 15:30:09",
+      "monetary": 80.38
+    },
+    {
+      "customer_id": "9bb92bebd4cb7511e1a02d5e50bc4655",
+      "city": "Guarulhos",
+      "state": "SP",
+      "order_time": "2018-09-29 09:13:03",
+      "monetary": 137.03
+    },
+    {
+      "customer_id": "ba84da8c159659f116329563a0a981dd",
+      "city": "Petropolis",
+      "state": "RJ",
+      "order_time": "2018-09-26 08:40:15",
+      "monetary": 94.63
+    },
+    {
+      "customer_id": "9c3af16efacb7aa06aa3bc674556c5d6",
+      "city": "Belo Horizonte",
+      "state": "MG",
+      "order_time": "2018-09-25 11:59:18",
+      "monetary": 221.54
+    },
+    {
+      "customer_id": "08642cd329066fe11ec63293f714f2f8",
+      "city": "Santa Luzia",
+      "state": "MG",
+      "order_time": "2018-09-20 13:54:16",
+      "monetary": 191.46
+    },
+    {
+      "customer_id": "ef0103e9602d12594d19c2b666219bc1",
+      "city": "Belo Horizonte",
+      "state": "MG",
+      "order_time": "2018-09-17 17:21:16",
+      "monetary": 84.58
+    },
+    {
+      "customer_id": "c1ee153508c6b785b491443a95ff364e",
+      "city": "Mafra",
+      "state": "SC",
+      "order_time": "2018-09-13 09:56:12",
+      "monetary": 414.04
+    },
+    {
+      "customer_id": "ef0103e9602d12594d19c2b666219bc1",
+      "city": "Belo Horizonte",
+      "state": "MG",
+      "order_time": "2018-09-12 15:32:16",
+      "monetary": 84.58
+    },
+    {
+      "customer_id": "09687a7b7431a93b5c53b50ba779bf94",
+      "city": "Taubate",
+      "state": "SP",
+      "order_time": "2018-09-11 16:45:54",
+      "monetary": 258.67
+    },
+    {
+      "customer_id": "76e5f3bca2b1f5c510c41563c2ea31a4",
+      "city": "Rio De Janeiro",
+      "state": "RJ",
+      "order_time": "2018-09-10 17:51:25",
+      "monetary": 51.17
+    },
+    {
+      "customer_id": "d05c44a138277ad325d915c6b7ccbcdf",
+      "city": "Sao Paulo",
+      "state": "SP",
+      "order_time": "2018-09-06 18:45:47",
+      "monetary": 107.13
+    },
+    {
+      "customer_id": "230a1e9f42924d41f37fd22a1d4a9707",
+      "city": "Santana De Parnaiba",
+      "state": "SP",
+      "order_time": "2018-09-06 14:50:07",
+      "monetary": 69.46
+    },
+    {
+      "customer_id": "0a5dadb73145d29f42f703c97c377ae8",
+      "city": "Praia Grande",
+      "state": "SP",
+      "order_time": "2018-09-06 10:48:12",
+      "monetary": 2266.61
+    },
+    {
+      "customer_id": "af5454198a97379394cacf676e1e96cb",
+      "city": "Registro",
+      "state": "SP",
+      "order_time": "2018-09-03 18:45:34",
+      "monetary": 197.55
+    },
+    {
+      "customer_id": "ba84da8c159659f116329563a0a981dd",
+      "city": "Petropolis",
+      "state": "RJ",
+      "order_time": "2018-09-03 18:40:50",
+      "monetary": 94.63
+    },
+    {
+      "customer_id": "968fac81e2c44fb6c1e3ac2a45e6a102",
+      "city": "Sao Paulo",
+      "state": "SP",
+      "order_time": "2018-09-03 14:14:25",
+      "monetary": 0.0
+    },
+    {
+      "customer_id": "ff22e30958c13ffe219db7d711e8f564",
+      "city": "Sao Paulo",
+      "state": "SP",
+      "order_time": "2018-09-03 09:06:57",
+      "monetary": 166.46
+    },
+    {
+      "customer_id": "e90598185d2427a35e32ef241a5c04aa",
+      "city": "Santos",
+      "state": "SP",
+      "order_time": "2018-08-31 16:13:44",
+      "monetary": 63.89
+    },
+    {
+      "customer_id": "230a1e9f42924d41f37fd22a1d4a9707",
+      "city": "Santana De Parnaiba",
+      "state": "SP",
+      "order_time": "2018-08-30 15:11:58",
+      "monetary": 69.46
+    },
+    {
+      "customer_id": "eb240714223915add224beff2d844e53",
+      "city": "Presidente Prudente",
+      "state": "SP",
+      "order_time": "2018-08-30 13:07:46",
+      "monetary": 71.61
+    },
+    {
+      "customer_id": "91544d22848a922381b73b5e21ad58ff",
+      "city": "Sao Paulo",
+      "state": "SP",
+      "order_time": "2018-08-30 10:24:34",
+      "monetary": 72.98
+    },
+    {
+      "customer_id": "3158fc4f60ca92412de397461b64cee3",
+      "city": "Sumare",
+      "state": "SP",
+      "order_time": "2018-08-30 10:14:00",
+      "monetary": 490.99
+    },
+    {
+      "customer_id": "a8dd81392e5eee5d979c629a76abec2a",
+      "city": "Campinas",
+      "state": "SP",
+      "order_time": "2018-08-29 16:27:49",
+      "monetary": 66.44
+    },
+    {
+      "customer_id": "24ac2b4327e25baf39f2119e4228976a",
+      "city": "Limeira",
+      "state": "SP",
+      "order_time": "2018-08-29 15:00:37",
+      "monetary": 93.75
+    },
+    {
+      "customer_id": "b701bebbdf478f5500348f03aff62121",
+      "city": "Sao Caetano Do Sul",
+      "state": "SP",
+      "order_time": "2018-08-29 14:52:00",
+      "monetary": 33.23
+    },
+    {
+      "customer_id": "7febafa06d9d8f232a900a2937f04338",
+      "city": "Paracatu",
+      "state": "MG",
+      "order_time": "2018-08-29 14:18:28",
+      "monetary": 61.29
+    },
+    {
+      "customer_id": "5c58de6fb80e93396e2f35642666b693",
+      "city": "Curitiba",
+      "state": "PR",
+      "order_time": "2018-08-29 14:18:23",
+      "monetary": 510.96
+    },
+    {
+      "customer_id": "7a22d14aa3c3599238509ddca4b93b01",
+      "city": "Sao Paulo",
+      "state": "SP",
+      "order_time": "2018-08-29 12:25:59",
+      "monetary": 73.1
+    },
+    {
+      "customer_id": "0421e7a23f21e5d54efed456aedbc513",
+      "city": "Salto",
+      "state": "SP",
+      "order_time": "2018-08-29 11:06:11",
+      "monetary": 119.42
+    },
+    {
+      "customer_id": "21dbe8eabd00b34492a939c540e2b1a7",
+      "city": "Sao Paulo",
+      "state": "SP",
+      "order_time": "2018-08-29 10:22:35",
+      "monetary": 14.29
+    },
+    {
+      "customer_id": "e6615c36920f67f15822a79168d7d32d",
+      "city": "Mogi Das Cruzes",
+      "state": "SP",
+      "order_time": "2018-08-29 10:15:27",
+      "monetary": 468.11
+    },
+    {
+      "customer_id": "0c6d7218d5f3fa14514fd29865269993",
+      "city": "Sao Bernardo Do Campo",
+      "state": "SP",
+      "order_time": "2018-08-29 09:48:09",
+      "monetary": 178.25
+    },
+    {
+      "customer_id": "b4dcade04bc548b7e3b0243c801f8c26",
+      "city": "Hortolandia",
+      "state": "SP",
+      "order_time": "2018-08-29 09:14:11",
+      "monetary": 106.95
+    },
+    {
+      "customer_id": "afbcfd0b9c5233e7ccc73428526fbb52",
+      "city": "Sao Jose Dos Campos",
+      "state": "SP",
+      "order_time": "2018-08-29 08:46:11",
+      "monetary": 497.25
+    },
+    {
+      "customer_id": "ef0103e9602d12594d19c2b666219bc1",
+      "city": "Belo Horizonte",
+      "state": "MG",
+      "order_time": "2018-08-29 08:44:38",
+      "monetary": 84.58
+    },
+    {
+      "customer_id": "f80013faf776e37bcea7634d59c2181e",
+      "city": "Sao Paulo",
+      "state": "SP",
+      "order_time": "2018-08-29 08:25:34",
+      "monetary": 74.21
+    },
+    {
+      "customer_id": "36a5c01d940c382346247b3e6c485c2d",
+      "city": "Sao Paulo",
+      "state": "SP",
+      "order_time": "2018-08-28 22:51:54",
+      "monetary": 38.36
+    },
+    {
+      "customer_id": "9dfcc502727549f99c9f73dbd28b35e9",
+      "city": "Sao Paulo",
+      "state": "SP",
+      "order_time": "2018-08-28 22:30:32",
+      "monetary": 98.04
+    },
+    {
+      "customer_id": "a712a430955027da5bc257a10073a390",
+      "city": "Osasco",
+      "state": "SP",
+      "order_time": "2018-08-28 21:56:30",
+      "monetary": 161.97
+    },
+    {
+      "customer_id": "1041688b50cfd8ef6df6086a1746a30c",
+      "city": "Petropolis",
+      "state": "RJ",
+      "order_time": "2018-08-28 21:56:12",
+      "monetary": 27.46
+    },
+    {
+      "customer_id": "77367b6fbb034ca710d4f41aad009151",
+      "city": "Santo Andre",
+      "state": "SP",
+      "order_time": "2018-08-28 21:10:46",
+      "monetary": 67.58
+    },
+    {
+      "customer_id": "83176537f63ef9c7510572006c85ac50",
+      "city": "Indaiatuba",
+      "state": "SP",
+      "order_time": "2018-08-28 20:49:17",
+      "monetary": 712.9
+    },
+    {
+      "customer_id": "6ba987d564bad1f9da8e14b9d3b71c8f",
+      "city": "Sao Paulo",
+      "state": "SP",
+      "order_time": "2018-08-28 20:05:14",
+      "monetary": 0.0
+    },
+    {
+      "customer_id": "a3bf67d0b92528d2fe5c379dd905bf66",
+      "city": "Campinas",
+      "state": "SP",
+      "order_time": "2018-08-28 19:44:25",
+      "monetary": 128.99
+    },
+    {
+      "customer_id": "6d2ca69d13c11fd702133bfc8a1310a3",
+      "city": "Carapicuiba",
+      "state": "SP",
+      "order_time": "2018-08-28 19:32:31",
+      "monetary": 111.62
+    },
+    {
+      "customer_id": "fb7e29c65321441231990afc201c1b14",
+      "city": "Sao Paulo",
+      "state": "SP",
+      "order_time": "2018-08-28 19:32:05",
+      "monetary": 139.43
+    },
+    {
+      "customer_id": "e58697e3a253c253e1582f8c4f4c54ff",
+      "city": "Rio De Janeiro",
+      "state": "RJ",
+      "order_time": "2018-08-28 19:31:41",
+      "monetary": 185.82
+    }
+  ],
+  "forecast_30": [
+    {
+      "ds": "2018-08-17",
+      "actual": 40872.77,
+      "yhat": 28382.26,
+      "yhat_lower": 17195.36,
+      "yhat_upper": 39559.69,
+      "is_forecast": false
+    },
+    {
+      "ds": "2018-08-18",
+      "actual": 29695.07,
+      "yhat": 21109.13,
+      "yhat_lower": 9559.92,
+      "yhat_upper": 32069.2,
+      "is_forecast": false
+    },
+    {
+      "ds": "2018-08-19",
+      "actual": 29989.35,
+      "yhat": 21268.9,
+      "yhat_lower": 10117.2,
+      "yhat_upper": 31972.35,
+      "is_forecast": false
+    },
+    {
+      "ds": "2018-08-20",
+      "actual": 40352.47,
+      "yhat": 27847.66,
+      "yhat_lower": 16930.42,
+      "yhat_upper": 40527.93,
+      "is_forecast": false
+    },
+    {
+      "ds": "2018-08-21",
+      "actual": 31479.9,
+      "yhat": 26357.49,
+      "yhat_lower": 15475.95,
+      "yhat_upper": 37323.19,
+      "is_forecast": false
+    },
+    {
+      "ds": "2018-08-22",
+      "actual": 24401.84,
+      "yhat": 24412.53,
+      "yhat_lower": 12909.82,
+      "yhat_upper": 35410.36,
+      "is_forecast": false
+    },
+    {
+      "ds": "2018-08-23",
+      "actual": 19737.72,
+      "yhat": 22297.7,
+      "yhat_lower": 11790.13,
+      "yhat_upper": 33663.68,
+      "is_forecast": false
+    },
+    {
+      "ds": "2018-08-24",
+      "actual": 11450.76,
+      "yhat": 20968.91,
+      "yhat_lower": 9084.92,
+      "yhat_upper": 33032.15,
+      "is_forecast": false
+    },
+    {
+      "ds": "2018-08-25",
+      "actual": 11737.76,
+      "yhat": 13946.54,
+      "yhat_lower": 2253.36,
+      "yhat_upper": 25761.7,
+      "is_forecast": false
+    },
+    {
+      "ds": "2018-08-26",
+      "actual": 9304.0,
+      "yhat": 14410.51,
+      "yhat_lower": 3607.85,
+      "yhat_upper": 25528.81,
+      "is_forecast": false
+    },
+    {
+      "ds": "2018-08-27",
+      "actual": 6229.95,
+      "yhat": 21338.12,
+      "yhat_lower": 9677.75,
+      "yhat_upper": 32805.13,
+      "is_forecast": false
+    },
+    {
+      "ds": "2018-08-28",
+      "actual": 5216.72,
+      "yhat": 20232.13,
+      "yhat_lower": 8428.51,
+      "yhat_upper": 31745.01,
+      "is_forecast": false
+    },
+    {
+      "ds": "2018-08-29",
+      "actual": 2381.83,
+      "yhat": 18697.06,
+      "yhat_lower": 7207.01,
+      "yhat_upper": 30325.19,
+      "is_forecast": false
+    },
+    {
+      "ds": "2018-08-30",
+      "actual": 705.04,
+      "yhat": 17008.18,
+      "yhat_lower": 5497.41,
+      "yhat_upper": 28079.44,
+      "is_forecast": false
+    },
+    {
+      "ds": "2018-08-31",
+      "actual": 63.89,
+      "yhat": 16111.95,
+      "yhat_lower": 4800.8,
+      "yhat_upper": 27034.13,
+      "is_forecast": false
+    },
+    {
+      "ds": "2018-09-03",
+      "actual": 458.64,
+      "yhat": 17731.87,
+      "yhat_lower": 6925.44,
+      "yhat_upper": 28372.25,
+      "is_forecast": false
+    },
+    {
+      "ds": "2018-09-06",
+      "actual": 2443.2,
+      "yhat": 14437.55,
+      "yhat_lower": 2696.13,
+      "yhat_upper": 24952.05,
+      "is_forecast": false
+    },
+    {
+      "ds": "2018-09-10",
+      "actual": 51.17,
+      "yhat": 16040.11,
+      "yhat_lower": 4491.82,
+      "yhat_upper": 26783.55,
+      "is_forecast": false
+    },
+    {
+      "ds": "2018-09-11",
+      "actual": 258.67,
+      "yhat": 15441.03,
+      "yhat_lower": 3784.25,
+      "yhat_upper": 26950.14,
+      "is_forecast": false
+    },
+    {
+      "ds": "2018-09-12",
+      "actual": 84.58,
+      "yhat": 14352.91,
+      "yhat_lower": 3438.93,
+      "yhat_upper": 24318.65,
+      "is_forecast": false
+    },
+    {
+      "ds": "2018-09-13",
+      "actual": 414.04,
+      "yhat": 13051.64,
+      "yhat_lower": 1763.31,
+      "yhat_upper": 24735.26,
+      "is_forecast": false
+    },
+    {
+      "ds": "2018-09-17",
+      "actual": 84.58,
+      "yhat": 14812.88,
+      "yhat_lower": 2644.06,
+      "yhat_upper": 25697.22,
+      "is_forecast": false
+    },
+    {
+      "ds": "2018-09-20",
+      "actual": 191.46,
+      "yhat": 11962.05,
+      "yhat_lower": 652.27,
+      "yhat_upper": 23371.74,
+      "is_forecast": false
+    },
+    {
+      "ds": "2018-09-25",
+      "actual": 221.54,
+      "yhat": 13775.88,
+      "yhat_lower": 2638.61,
+      "yhat_upper": 25105.11,
+      "is_forecast": false
+    },
+    {
+      "ds": "2018-09-26",
+      "actual": 94.63,
+      "yhat": 12924.46,
+      "yhat_lower": 2173.5,
+      "yhat_upper": 23847.68,
+      "is_forecast": false
+    },
+    {
+      "ds": "2018-09-29",
+      "actual": 137.03,
+      "yhat": 5648.7,
+      "yhat_lower": 0.0,
+      "yhat_upper": 16618.52,
+      "is_forecast": false
+    },
+    {
+      "ds": "2018-10-01",
+      "actual": 80.38,
+      "yhat": 15022.43,
+      "yhat_lower": 3278.05,
+      "yhat_upper": 26147.69,
+      "is_forecast": false
+    },
+    {
+      "ds": "2018-10-03",
+      "actual": 197.55,
+      "yhat": 14186.71,
+      "yhat_lower": 2335.87,
+      "yhat_upper": 24799.11,
+      "is_forecast": false
+    },
+    {
+      "ds": "2018-10-16",
+      "actual": 222.03,
+      "yhat": 15564.53,
+      "yhat_lower": 4529.35,
+      "yhat_upper": 25987.24,
+      "is_forecast": false
+    },
+    {
+      "ds": "2018-10-17",
+      "actual": 89.71,
+      "yhat": 14227.08,
+      "yhat_lower": 3165.51,
+      "yhat_upper": 25609.64,
+      "is_forecast": false
+    },
+    {
+      "ds": "2018-10-18",
+      "actual": null,
+      "yhat": 12595.78,
+      "yhat_lower": 1381.97,
+      "yhat_upper": 23631.36,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-10-19",
+      "actual": null,
+      "yhat": 11625.71,
+      "yhat_lower": 281.59,
+      "yhat_upper": 23270.41,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-10-20",
+      "actual": null,
+      "yhat": 4840.14,
+      "yhat_lower": 0.0,
+      "yhat_upper": 16559.85,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-10-21",
+      "actual": null,
+      "yhat": 5425.6,
+      "yhat_lower": 0.0,
+      "yhat_upper": 17040.97,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-10-22",
+      "actual": null,
+      "yhat": 12369.54,
+      "yhat_lower": 1710.5,
+      "yhat_upper": 23154.52,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-10-23",
+      "actual": null,
+      "yhat": 11188.24,
+      "yhat_lower": 0.0,
+      "yhat_upper": 22379.97,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-10-24",
+      "actual": null,
+      "yhat": 9502.81,
+      "yhat_lower": 0.0,
+      "yhat_upper": 21370.75,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-10-25",
+      "actual": null,
+      "yhat": 7607.71,
+      "yhat_lower": 0.0,
+      "yhat_upper": 19232.9,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-10-26",
+      "actual": null,
+      "yhat": 6470.78,
+      "yhat_lower": 0.0,
+      "yhat_upper": 19134.98,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-10-27",
+      "actual": null,
+      "yhat": 0.0,
+      "yhat_lower": 0.0,
+      "yhat_upper": 10541.77,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-10-28",
+      "actual": null,
+      "yhat": 270.14,
+      "yhat_lower": 0.0,
+      "yhat_upper": 11317.75,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-10-29",
+      "actual": null,
+      "yhat": 7396.24,
+      "yhat_lower": 0.0,
+      "yhat_upper": 18804.97,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-10-30",
+      "actual": null,
+      "yhat": 6525.12,
+      "yhat_lower": 0.0,
+      "yhat_upper": 17710.04,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-10-31",
+      "actual": null,
+      "yhat": 5279.23,
+      "yhat_lower": 0.0,
+      "yhat_upper": 16004.95,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-11-01",
+      "actual": null,
+      "yhat": 3951.42,
+      "yhat_lower": 0.0,
+      "yhat_upper": 15280.23,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-11-02",
+      "actual": null,
+      "yhat": 3504.83,
+      "yhat_lower": 0.0,
+      "yhat_upper": 14959.75,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-11-03",
+      "actual": null,
+      "yhat": 0.0,
+      "yhat_lower": 0.0,
+      "yhat_upper": 8772.2,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-11-04",
+      "actual": null,
+      "yhat": 0.0,
+      "yhat_lower": 0.0,
+      "yhat_upper": 9944.07,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-11-05",
+      "actual": null,
+      "yhat": 7147.14,
+      "yhat_lower": 0.0,
+      "yhat_upper": 17997.29,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-11-06",
+      "actual": null,
+      "yhat": 7351.66,
+      "yhat_lower": 0.0,
+      "yhat_upper": 18856.98,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-11-07",
+      "actual": null,
+      "yhat": 7237.28,
+      "yhat_lower": 0.0,
+      "yhat_upper": 18942.81,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-11-08",
+      "actual": null,
+      "yhat": 7076.11,
+      "yhat_lower": 0.0,
+      "yhat_upper": 18708.94,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-11-09",
+      "actual": null,
+      "yhat": 7808.88,
+      "yhat_lower": 0.0,
+      "yhat_upper": 18576.52,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-11-10",
+      "actual": null,
+      "yhat": 2938.62,
+      "yhat_lower": 0.0,
+      "yhat_upper": 13839.03,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-11-11",
+      "actual": null,
+      "yhat": 5625.84,
+      "yhat_lower": 0.0,
+      "yhat_upper": 17123.02,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-11-12",
+      "actual": null,
+      "yhat": 14826.62,
+      "yhat_lower": 3763.03,
+      "yhat_upper": 25815.62,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-11-13",
+      "actual": null,
+      "yhat": 16020.95,
+      "yhat_lower": 4940.41,
+      "yhat_upper": 27373.92,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-11-14",
+      "actual": null,
+      "yhat": 16789.29,
+      "yhat_lower": 6115.58,
+      "yhat_upper": 28488.84,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-11-15",
+      "actual": null,
+      "yhat": 17381.92,
+      "yhat_lower": 6127.3,
+      "yhat_upper": 28530.96,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-11-16",
+      "actual": null,
+      "yhat": 18719.66,
+      "yhat_lower": 7848.03,
+      "yhat_upper": 29896.33,
+      "is_forecast": true
+    }
+  ],
+  "forecast_90": [
+    {
+      "ds": "2018-08-17",
+      "actual": 40872.77,
+      "yhat": 28382.26,
+      "yhat_lower": 16921.49,
+      "yhat_upper": 39734.15,
+      "is_forecast": false
+    },
+    {
+      "ds": "2018-08-18",
+      "actual": 29695.07,
+      "yhat": 21109.13,
+      "yhat_lower": 10709.47,
+      "yhat_upper": 33088.79,
+      "is_forecast": false
+    },
+    {
+      "ds": "2018-08-19",
+      "actual": 29989.35,
+      "yhat": 21268.9,
+      "yhat_lower": 10687.08,
+      "yhat_upper": 31580.31,
+      "is_forecast": false
+    },
+    {
+      "ds": "2018-08-20",
+      "actual": 40352.47,
+      "yhat": 27847.66,
+      "yhat_lower": 16444.97,
+      "yhat_upper": 38887.77,
+      "is_forecast": false
+    },
+    {
+      "ds": "2018-08-21",
+      "actual": 31479.9,
+      "yhat": 26357.49,
+      "yhat_lower": 14968.74,
+      "yhat_upper": 37197.49,
+      "is_forecast": false
+    },
+    {
+      "ds": "2018-08-22",
+      "actual": 24401.84,
+      "yhat": 24412.53,
+      "yhat_lower": 12831.96,
+      "yhat_upper": 36915.3,
+      "is_forecast": false
+    },
+    {
+      "ds": "2018-08-23",
+      "actual": 19737.72,
+      "yhat": 22297.7,
+      "yhat_lower": 12377.47,
+      "yhat_upper": 32968.88,
+      "is_forecast": false
+    },
+    {
+      "ds": "2018-08-24",
+      "actual": 11450.76,
+      "yhat": 20968.91,
+      "yhat_lower": 9330.31,
+      "yhat_upper": 31446.57,
+      "is_forecast": false
+    },
+    {
+      "ds": "2018-08-25",
+      "actual": 11737.76,
+      "yhat": 13946.54,
+      "yhat_lower": 2326.65,
+      "yhat_upper": 24745.08,
+      "is_forecast": false
+    },
+    {
+      "ds": "2018-08-26",
+      "actual": 9304.0,
+      "yhat": 14410.51,
+      "yhat_lower": 3282.09,
+      "yhat_upper": 25373.46,
+      "is_forecast": false
+    },
+    {
+      "ds": "2018-08-27",
+      "actual": 6229.95,
+      "yhat": 21338.12,
+      "yhat_lower": 11094.66,
+      "yhat_upper": 32578.21,
+      "is_forecast": false
+    },
+    {
+      "ds": "2018-08-28",
+      "actual": 5216.72,
+      "yhat": 20232.13,
+      "yhat_lower": 8139.18,
+      "yhat_upper": 31486.82,
+      "is_forecast": false
+    },
+    {
+      "ds": "2018-08-29",
+      "actual": 2381.83,
+      "yhat": 18697.06,
+      "yhat_lower": 7112.72,
+      "yhat_upper": 29621.91,
+      "is_forecast": false
+    },
+    {
+      "ds": "2018-08-30",
+      "actual": 705.04,
+      "yhat": 17008.18,
+      "yhat_lower": 5339.69,
+      "yhat_upper": 28754.13,
+      "is_forecast": false
+    },
+    {
+      "ds": "2018-08-31",
+      "actual": 63.89,
+      "yhat": 16111.95,
+      "yhat_lower": 4148.45,
+      "yhat_upper": 27051.4,
+      "is_forecast": false
+    },
+    {
+      "ds": "2018-09-03",
+      "actual": 458.64,
+      "yhat": 17731.87,
+      "yhat_lower": 6735.28,
+      "yhat_upper": 28463.15,
+      "is_forecast": false
+    },
+    {
+      "ds": "2018-09-06",
+      "actual": 2443.2,
+      "yhat": 14437.55,
+      "yhat_lower": 3534.01,
+      "yhat_upper": 25626.82,
+      "is_forecast": false
+    },
+    {
+      "ds": "2018-09-10",
+      "actual": 51.17,
+      "yhat": 16040.11,
+      "yhat_lower": 4541.89,
+      "yhat_upper": 27116.4,
+      "is_forecast": false
+    },
+    {
+      "ds": "2018-09-11",
+      "actual": 258.67,
+      "yhat": 15441.03,
+      "yhat_lower": 4501.65,
+      "yhat_upper": 26468.66,
+      "is_forecast": false
+    },
+    {
+      "ds": "2018-09-12",
+      "actual": 84.58,
+      "yhat": 14352.91,
+      "yhat_lower": 3575.97,
+      "yhat_upper": 25844.95,
+      "is_forecast": false
+    },
+    {
+      "ds": "2018-09-13",
+      "actual": 414.04,
+      "yhat": 13051.64,
+      "yhat_lower": 1615.14,
+      "yhat_upper": 25214.21,
+      "is_forecast": false
+    },
+    {
+      "ds": "2018-09-17",
+      "actual": 84.58,
+      "yhat": 14812.88,
+      "yhat_lower": 4468.48,
+      "yhat_upper": 26414.15,
+      "is_forecast": false
+    },
+    {
+      "ds": "2018-09-20",
+      "actual": 191.46,
+      "yhat": 11962.05,
+      "yhat_lower": 1424.06,
+      "yhat_upper": 23373.24,
+      "is_forecast": false
+    },
+    {
+      "ds": "2018-09-25",
+      "actual": 221.54,
+      "yhat": 13775.88,
+      "yhat_lower": 1963.16,
+      "yhat_upper": 25514.45,
+      "is_forecast": false
+    },
+    {
+      "ds": "2018-09-26",
+      "actual": 94.63,
+      "yhat": 12924.46,
+      "yhat_lower": 1439.94,
+      "yhat_upper": 24479.94,
+      "is_forecast": false
+    },
+    {
+      "ds": "2018-09-29",
+      "actual": 137.03,
+      "yhat": 5648.7,
+      "yhat_lower": 0.0,
+      "yhat_upper": 17301.96,
+      "is_forecast": false
+    },
+    {
+      "ds": "2018-10-01",
+      "actual": 80.38,
+      "yhat": 15022.43,
+      "yhat_lower": 4114.35,
+      "yhat_upper": 26080.73,
+      "is_forecast": false
+    },
+    {
+      "ds": "2018-10-03",
+      "actual": 197.55,
+      "yhat": 14186.71,
+      "yhat_lower": 2748.57,
+      "yhat_upper": 25261.72,
+      "is_forecast": false
+    },
+    {
+      "ds": "2018-10-16",
+      "actual": 222.03,
+      "yhat": 15564.53,
+      "yhat_lower": 3659.33,
+      "yhat_upper": 26269.85,
+      "is_forecast": false
+    },
+    {
+      "ds": "2018-10-17",
+      "actual": 89.71,
+      "yhat": 14227.08,
+      "yhat_lower": 3205.96,
+      "yhat_upper": 25941.32,
+      "is_forecast": false
+    },
+    {
+      "ds": "2018-10-18",
+      "actual": null,
+      "yhat": 12595.78,
+      "yhat_lower": 1794.72,
+      "yhat_upper": 23810.13,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-10-19",
+      "actual": null,
+      "yhat": 11625.71,
+      "yhat_lower": 425.84,
+      "yhat_upper": 22875.57,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-10-20",
+      "actual": null,
+      "yhat": 4840.14,
+      "yhat_lower": 0.0,
+      "yhat_upper": 16205.8,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-10-21",
+      "actual": null,
+      "yhat": 5425.6,
+      "yhat_lower": 0.0,
+      "yhat_upper": 17038.32,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-10-22",
+      "actual": null,
+      "yhat": 12369.54,
+      "yhat_lower": 973.45,
+      "yhat_upper": 23806.47,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-10-23",
+      "actual": null,
+      "yhat": 11188.24,
+      "yhat_lower": 261.58,
+      "yhat_upper": 22014.92,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-10-24",
+      "actual": null,
+      "yhat": 9502.81,
+      "yhat_lower": 0.0,
+      "yhat_upper": 20415.2,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-10-25",
+      "actual": null,
+      "yhat": 7607.71,
+      "yhat_lower": 0.0,
+      "yhat_upper": 18881.79,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-10-26",
+      "actual": null,
+      "yhat": 6470.78,
+      "yhat_lower": 0.0,
+      "yhat_upper": 18470.6,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-10-27",
+      "actual": null,
+      "yhat": 0.0,
+      "yhat_lower": 0.0,
+      "yhat_upper": 10460.57,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-10-28",
+      "actual": null,
+      "yhat": 270.14,
+      "yhat_lower": 0.0,
+      "yhat_upper": 11664.65,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-10-29",
+      "actual": null,
+      "yhat": 7396.24,
+      "yhat_lower": 0.0,
+      "yhat_upper": 19235.82,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-10-30",
+      "actual": null,
+      "yhat": 6525.12,
+      "yhat_lower": 0.0,
+      "yhat_upper": 17703.87,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-10-31",
+      "actual": null,
+      "yhat": 5279.23,
+      "yhat_lower": 0.0,
+      "yhat_upper": 16466.41,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-11-01",
+      "actual": null,
+      "yhat": 3951.42,
+      "yhat_lower": 0.0,
+      "yhat_upper": 14538.87,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-11-02",
+      "actual": null,
+      "yhat": 3504.83,
+      "yhat_lower": 0.0,
+      "yhat_upper": 14246.23,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-11-03",
+      "actual": null,
+      "yhat": 0.0,
+      "yhat_lower": 0.0,
+      "yhat_upper": 9193.73,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-11-04",
+      "actual": null,
+      "yhat": 0.0,
+      "yhat_lower": 0.0,
+      "yhat_upper": 10748.01,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-11-05",
+      "actual": null,
+      "yhat": 7147.14,
+      "yhat_lower": 0.0,
+      "yhat_upper": 19299.69,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-11-06",
+      "actual": null,
+      "yhat": 7351.66,
+      "yhat_lower": 0.0,
+      "yhat_upper": 18420.86,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-11-07",
+      "actual": null,
+      "yhat": 7237.28,
+      "yhat_lower": 0.0,
+      "yhat_upper": 19016.51,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-11-08",
+      "actual": null,
+      "yhat": 7076.11,
+      "yhat_lower": 0.0,
+      "yhat_upper": 19631.6,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-11-09",
+      "actual": null,
+      "yhat": 7808.88,
+      "yhat_lower": 0.0,
+      "yhat_upper": 18266.78,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-11-10",
+      "actual": null,
+      "yhat": 2938.62,
+      "yhat_lower": 0.0,
+      "yhat_upper": 14198.65,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-11-11",
+      "actual": null,
+      "yhat": 5625.84,
+      "yhat_lower": 0.0,
+      "yhat_upper": 17732.86,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-11-12",
+      "actual": null,
+      "yhat": 14826.62,
+      "yhat_lower": 3895.13,
+      "yhat_upper": 26801.47,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-11-13",
+      "actual": null,
+      "yhat": 16020.95,
+      "yhat_lower": 5257.24,
+      "yhat_upper": 27224.08,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-11-14",
+      "actual": null,
+      "yhat": 16789.29,
+      "yhat_lower": 5288.73,
+      "yhat_upper": 27348.59,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-11-15",
+      "actual": null,
+      "yhat": 17381.92,
+      "yhat_lower": 6210.79,
+      "yhat_upper": 28924.73,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-11-16",
+      "actual": null,
+      "yhat": 18719.66,
+      "yhat_lower": 8394.8,
+      "yhat_upper": 29778.28,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-11-17",
+      "actual": null,
+      "yhat": 14288.05,
+      "yhat_lower": 3745.8,
+      "yhat_upper": 24576.96,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-11-18",
+      "actual": null,
+      "yhat": 17232.96,
+      "yhat_lower": 5307.43,
+      "yhat_upper": 28177.32,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-11-19",
+      "actual": null,
+      "yhat": 26499.07,
+      "yhat_lower": 15134.87,
+      "yhat_upper": 38317.03,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-11-20",
+      "actual": null,
+      "yhat": 27558.47,
+      "yhat_lower": 16090.6,
+      "yhat_upper": 38752.57,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-11-21",
+      "actual": null,
+      "yhat": 27987.54,
+      "yhat_lower": 16131.13,
+      "yhat_upper": 39485.21,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-11-22",
+      "actual": null,
+      "yhat": 28036.39,
+      "yhat_lower": 16309.48,
+      "yhat_upper": 40461.8,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-11-23",
+      "actual": null,
+      "yhat": 28629.7,
+      "yhat_lower": 17655.01,
+      "yhat_upper": 40267.23,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-11-24",
+      "actual": null,
+      "yhat": 23260.88,
+      "yhat_lower": 11932.57,
+      "yhat_upper": 34261.5,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-11-25",
+      "actual": null,
+      "yhat": 25087.54,
+      "yhat_lower": 14259.96,
+      "yhat_upper": 36453.74,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-11-26",
+      "actual": null,
+      "yhat": 33069.81,
+      "yhat_lower": 21550.9,
+      "yhat_upper": 45133.82,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-11-27",
+      "actual": null,
+      "yhat": 32698.7,
+      "yhat_lower": 20780.84,
+      "yhat_upper": 43700.22,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-11-28",
+      "actual": null,
+      "yhat": 31572.58,
+      "yhat_lower": 21006.82,
+      "yhat_upper": 42365.62,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-11-29",
+      "actual": null,
+      "yhat": 29966.2,
+      "yhat_lower": 18517.36,
+      "yhat_upper": 41051.78,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-11-30",
+      "actual": null,
+      "yhat": 28831.1,
+      "yhat_lower": 17911.68,
+      "yhat_upper": 40295.04,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-12-01",
+      "actual": null,
+      "yhat": 21689.17,
+      "yhat_lower": 10898.07,
+      "yhat_upper": 32656.87,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-12-02",
+      "actual": null,
+      "yhat": 21727.63,
+      "yhat_lower": 9177.86,
+      "yhat_upper": 32785.13,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-12-03",
+      "actual": null,
+      "yhat": 27936.68,
+      "yhat_lower": 16314.4,
+      "yhat_upper": 40327.23,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-12-04",
+      "actual": null,
+      "yhat": 25837.28,
+      "yhat_lower": 14096.75,
+      "yhat_upper": 37614.0,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-12-05",
+      "actual": null,
+      "yhat": 23057.01,
+      "yhat_lower": 12425.87,
+      "yhat_upper": 34590.44,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-12-06",
+      "actual": null,
+      "yhat": 19898.55,
+      "yhat_lower": 8958.13,
+      "yhat_upper": 31060.97,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-12-07",
+      "actual": null,
+      "yhat": 17339.43,
+      "yhat_lower": 6214.17,
+      "yhat_upper": 28886.56,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-12-08",
+      "actual": null,
+      "yhat": 8925.15,
+      "yhat_lower": 0.0,
+      "yhat_upper": 20124.59,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-12-09",
+      "actual": null,
+      "yhat": 7863.63,
+      "yhat_lower": 0.0,
+      "yhat_upper": 18851.93,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-12-10",
+      "actual": null,
+      "yhat": 13162.5,
+      "yhat_lower": 1828.72,
+      "yhat_upper": 24131.9,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-12-11",
+      "actual": null,
+      "yhat": 10356.49,
+      "yhat_lower": 0.0,
+      "yhat_upper": 21923.94,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-12-12",
+      "actual": null,
+      "yhat": 7083.1,
+      "yhat_lower": 0.0,
+      "yhat_upper": 19340.58,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-12-13",
+      "actual": null,
+      "yhat": 3650.81,
+      "yhat_lower": 0.0,
+      "yhat_upper": 14862.63,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-12-14",
+      "actual": null,
+      "yhat": 1038.86,
+      "yhat_lower": 0.0,
+      "yhat_upper": 12765.47,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-12-15",
+      "actual": null,
+      "yhat": 0.0,
+      "yhat_lower": 0.0,
+      "yhat_upper": 4661.28,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-12-16",
+      "actual": null,
+      "yhat": 0.0,
+      "yhat_lower": 0.0,
+      "yhat_upper": 3103.19,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-12-17",
+      "actual": null,
+      "yhat": 0.0,
+      "yhat_lower": 0.0,
+      "yhat_upper": 9138.11,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-12-18",
+      "actual": null,
+      "yhat": 0.0,
+      "yhat_lower": 0.0,
+      "yhat_upper": 7812.76,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-12-19",
+      "actual": null,
+      "yhat": 0.0,
+      "yhat_lower": 0.0,
+      "yhat_upper": 5064.61,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-12-20",
+      "actual": null,
+      "yhat": 0.0,
+      "yhat_lower": 0.0,
+      "yhat_upper": 2180.77,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-12-21",
+      "actual": null,
+      "yhat": 0.0,
+      "yhat_lower": 0.0,
+      "yhat_upper": 1091.41,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-12-22",
+      "actual": null,
+      "yhat": 0.0,
+      "yhat_lower": 0.0,
+      "yhat_upper": 0.0,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-12-23",
+      "actual": null,
+      "yhat": 0.0,
+      "yhat_lower": 0.0,
+      "yhat_upper": 0.0,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-12-24",
+      "actual": null,
+      "yhat": 0.0,
+      "yhat_lower": 0.0,
+      "yhat_upper": 2435.02,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-12-25",
+      "actual": null,
+      "yhat": 0.0,
+      "yhat_lower": 0.0,
+      "yhat_upper": 1616.4,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-12-26",
+      "actual": null,
+      "yhat": 0.0,
+      "yhat_lower": 0.0,
+      "yhat_upper": 0.0,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-12-27",
+      "actual": null,
+      "yhat": 0.0,
+      "yhat_lower": 0.0,
+      "yhat_upper": 0.0,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-12-28",
+      "actual": null,
+      "yhat": 0.0,
+      "yhat_lower": 0.0,
+      "yhat_upper": 0.0,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-12-29",
+      "actual": null,
+      "yhat": 0.0,
+      "yhat_lower": 0.0,
+      "yhat_upper": 0.0,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-12-30",
+      "actual": null,
+      "yhat": 0.0,
+      "yhat_lower": 0.0,
+      "yhat_upper": 0.0,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-12-31",
+      "actual": null,
+      "yhat": 0.0,
+      "yhat_lower": 0.0,
+      "yhat_upper": 5275.33,
+      "is_forecast": true
+    },
+    {
+      "ds": "2019-01-01",
+      "actual": null,
+      "yhat": 0.0,
+      "yhat_lower": 0.0,
+      "yhat_upper": 5203.62,
+      "is_forecast": true
+    },
+    {
+      "ds": "2019-01-02",
+      "actual": null,
+      "yhat": 0.0,
+      "yhat_lower": 0.0,
+      "yhat_upper": 4597.24,
+      "is_forecast": true
+    },
+    {
+      "ds": "2019-01-03",
+      "actual": null,
+      "yhat": 0.0,
+      "yhat_lower": 0.0,
+      "yhat_upper": 4392.67,
+      "is_forecast": true
+    },
+    {
+      "ds": "2019-01-04",
+      "actual": null,
+      "yhat": 0.0,
+      "yhat_lower": 0.0,
+      "yhat_upper": 5351.62,
+      "is_forecast": true
+    },
+    {
+      "ds": "2019-01-05",
+      "actual": null,
+      "yhat": 0.0,
+      "yhat_lower": 0.0,
+      "yhat_upper": 599.34,
+      "is_forecast": true
+    },
+    {
+      "ds": "2019-01-06",
+      "actual": null,
+      "yhat": 0.0,
+      "yhat_lower": 0.0,
+      "yhat_upper": 2763.33,
+      "is_forecast": true
+    },
+    {
+      "ds": "2019-01-07",
+      "actual": null,
+      "yhat": 0.0,
+      "yhat_lower": 0.0,
+      "yhat_upper": 11930.2,
+      "is_forecast": true
+    },
+    {
+      "ds": "2019-01-08",
+      "actual": null,
+      "yhat": 0.0,
+      "yhat_lower": 0.0,
+      "yhat_upper": 11307.33,
+      "is_forecast": true
+    },
+    {
+      "ds": "2019-01-09",
+      "actual": null,
+      "yhat": 0.0,
+      "yhat_lower": 0.0,
+      "yhat_upper": 10953.21,
+      "is_forecast": true
+    },
+    {
+      "ds": "2019-01-10",
+      "actual": null,
+      "yhat": 0.0,
+      "yhat_lower": 0.0,
+      "yhat_upper": 10936.59,
+      "is_forecast": true
+    },
+    {
+      "ds": "2019-01-11",
+      "actual": null,
+      "yhat": 0.0,
+      "yhat_lower": 0.0,
+      "yhat_upper": 10279.73,
+      "is_forecast": true
+    },
+    {
+      "ds": "2019-01-12",
+      "actual": null,
+      "yhat": 0.0,
+      "yhat_lower": 0.0,
+      "yhat_upper": 4845.99,
+      "is_forecast": true
+    },
+    {
+      "ds": "2019-01-13",
+      "actual": null,
+      "yhat": 0.0,
+      "yhat_lower": 0.0,
+      "yhat_upper": 6447.16,
+      "is_forecast": true
+    },
+    {
+      "ds": "2019-01-14",
+      "actual": null,
+      "yhat": 3054.02,
+      "yhat_lower": 0.0,
+      "yhat_upper": 13772.25,
+      "is_forecast": true
+    },
+    {
+      "ds": "2019-01-15",
+      "actual": null,
+      "yhat": 2753.96,
+      "yhat_lower": 0.0,
+      "yhat_upper": 14407.06,
+      "is_forecast": true
+    }
+  ]
+}

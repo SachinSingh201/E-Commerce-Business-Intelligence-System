@@ -1,57 +1,96 @@
 {% extends "layout.html" %}
 
 {% block content %}
-<div class="row">
-    <div class="col-md-3">
-        <div class="card text-white bg-primary mb-3">
-            <div class="card-header">Total Revenue</div>
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="mb-1 fw-bold">Olist Brazil Marketplace — Executive Intelligence</h2>
+        <p class="text-muted mb-0">Real-time GMV, customer retention, payment mix, and fulfillment SLA metrics across ~100k orders.</p>
+    </div>
+    <button class="btn btn-outline-primary btn-sm" id="refresh-dashboard-btn">Refresh Charts</button>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3">
+        <div class="kpi-card">
+            <div class="kpi-label">Total GMV (BRL)</div>
+            <div class="kpi-value" id="total-revenue">R$ 0</div>
+            <div class="kpi-sub">Gross merchandise payment value</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="kpi-card">
+            <div class="kpi-label">Total Orders</div>
+            <div class="kpi-value" id="total-orders">0</div>
+            <div class="kpi-sub">Across all marketplace statuses</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="kpi-card">
+            <div class="kpi-label">Unique Shoppers</div>
+            <div class="kpi-value" id="total-customers">0</div>
+            <div class="kpi-sub">Repeat rate: <span id="repeat-rate">0%</span></div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="kpi-card">
+            <div class="kpi-label">Avg Order Value</div>
+            <div class="kpi-value" id="avg-order-value">R$ 0</div>
+            <div class="kpi-sub">Active sellers: <span id="total-sellers">0</span></div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-6">
+        <div class="kpi-card">
+            <div class="kpi-label">On-Time Delivery SLA</div>
+            <div class="kpi-value text-success" id="on-time-rate">0%</div>
+            <div class="kpi-sub">Delivered on or before estimated date</div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="kpi-card">
+            <div class="kpi-label">Avg Customer Review Score</div>
+            <div class="kpi-value text-primary" id="avg-review-score">0.0 / 5.0</div>
+            <div class="kpi-sub">Verified post-delivery satisfaction</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-8">
+        <div class="card panel-card h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span>Monthly Revenue Trend &amp; 90-Day Prophet Overlay</span>
+                <small class="text-muted">BRL (R$)</small>
+            </div>
             <div class="card-body">
-                <h5 class="card-title" id="total-revenue">$0</h5>
+                <canvas id="salesChart" height="120"></canvas>
             </div>
         </div>
     </div>
-    <div class="col-md-3">
-        <div class="card text-white bg-success mb-3">
-            <div class="card-header">Total Orders</div>
+    <div class="col-lg-4">
+        <div class="card panel-card h-100">
+            <div class="card-header">Top 10 Product Categories (English)</div>
             <div class="card-body">
-                <h5 class="card-title" id="total-orders">0</h5>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-3">
-        <div class="card text-white bg-info mb-3">
-            <div class="card-header">Total Customers</div>
-            <div class="card-body">
-                <h5 class="card-title" id="total-customers">0</h5>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-3">
-        <div class="card text-white bg-warning mb-3">
-            <div class="card-header">Avg Order Value</div>
-            <div class="card-body">
-                <h5 class="card-title" id="avg-order-value">$0</h5>
+                <canvas id="categoryChart" height="220"></canvas>
             </div>
         </div>
     </div>
 </div>
 
-<div class="row mt-4">
-    <div class="col-md-8">
-        <div class="card">
-            <div class="card-header">Monthly Sales Trend</div>
+<div class="row g-3 mt-1">
+    <div class="col-lg-12">
+        <div class="card panel-card">
+            <div class="card-header">Payment Method Breakdown</div>
             <div class="card-body">
-                <canvas id="salesChart"></canvas>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-4">
-        <div class="card">
-            <div class="card-header">Sales by Category (Top 10)</div>
-            <div class="card-body">
-                <canvas id="categoryChart"></canvas>
+                <canvas id="paymentChart" height="75"></canvas>
             </div>
         </div>
     </div>
 </div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
 {% endblock %}

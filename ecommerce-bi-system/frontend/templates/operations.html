@@ -1,0 +1,57 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="mb-4">
+    <h2 class="mb-1 fw-bold">Olist Marketplace — Sellers, Brazil Geo &amp; Delivery SLA</h2>
+    <p class="text-muted mb-0">Operational intelligence modeling how Olist manages 3,000+ third-party sellers and Brazil's interstate logistics.</p>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-lg-5">
+        <div class="card panel-card h-100">
+            <div class="card-header">Delivery Delay Impact on Review Score</div>
+            <div class="card-body">
+                <canvas id="slaChart" height="200"></canvas>
+                <div class="alert alert-info mt-3 mb-0 py-2 small" id="sla-insight">
+                    Loading SLA insight...
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-7">
+        <div class="card panel-card h-100">
+            <div class="card-header">Top 12 Brazilian States by Revenue &amp; Delivery Time</div>
+            <div class="card-body">
+                <canvas id="geoChart" height="150"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card panel-card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <span>Top 15 Olist Sellers Scorecard</span>
+        <small class="text-muted">Ranked by GMV</small>
+    </div>
+    <div class="card-body table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Seller ID</th>
+                    <th>City / State</th>
+                    <th>Orders</th>
+                    <th>GMV (R$)</th>
+                    <th>Freight %</th>
+                    <th>On-Time SLA</th>
+                    <th>Avg Rating</th>
+                </tr>
+            </thead>
+            <tbody id="sellers-table-body"></tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/operations.js') }}"></script>
+{% endblock %}

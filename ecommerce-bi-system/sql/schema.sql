@@ -1,6 +1,14 @@
--- CUSTOMERS TABLE
+-- Olist Brazilian E-Commerce Relational & Warehouse Schema (PostgreSQL / SQLite compatible)
 
-CREATE TABLE customers (
+CREATE TABLE IF NOT EXISTS geolocation_centroids (
+    zip_code_prefix INT PRIMARY KEY,
+    lat FLOAT,
+    lng FLOAT,
+    city VARCHAR(100),
+    state VARCHAR(10)
+);
+
+CREATE TABLE IF NOT EXISTS customers (
     customer_id VARCHAR(50) PRIMARY KEY,
     customer_unique_id VARCHAR(50),
     customer_zip_code_prefix INT,
@@ -8,28 +16,17 @@ CREATE TABLE customers (
     customer_state VARCHAR(10)
 );
 
--- ORDERS TABLE
-
-CREATE TABLE orders (
-    order_id VARCHAR(50) PRIMARY KEY,
-    customer_id VARCHAR(50),
-    order_status VARCHAR(20),
-    order_purchase_timestamp TIMESTAMP,
-    order_approved_at TIMESTAMP,
-    order_delivered_carrier_date TIMESTAMP,
-    order_delivered_customer_date TIMESTAMP,
-    order_estimated_delivery_date TIMESTAMP,
-
-    CONSTRAINT fk_customer
-    FOREIGN KEY(customer_id)
-    REFERENCES customers(customer_id)
+CREATE TABLE IF NOT EXISTS sellers (
+    seller_id VARCHAR(50) PRIMARY KEY,
+    seller_zip_code_prefix INT,
+    seller_city VARCHAR(100),
+    seller_state VARCHAR(10)
 );
 
--- PRODUCTS TABLE
-
-CREATE TABLE products (
+CREATE TABLE IF NOT EXISTS products (
     product_id VARCHAR(50) PRIMARY KEY,
     product_category_name VARCHAR(100),
+    product_category_name_english VARCHAR(100),
     product_name_length INT,
     product_description_length INT,
     product_photos_qty INT,
@@ -39,38 +36,44 @@ CREATE TABLE products (
     product_width_cm FLOAT
 );
 
--- ORDER ITEMS TABLE
+CREATE TABLE IF NOT EXISTS orders (
+    order_id VARCHAR(50) PRIMARY KEY,
+    customer_id VARCHAR(50) REFERENCES customers(customer_id),
+    order_status VARCHAR(20),
+    order_purchase_timestamp TIMESTAMP,
+    order_approved_at TIMESTAMP,
+    order_delivered_carrier_date TIMESTAMP,
+    order_delivered_customer_date TIMESTAMP,
+    order_estimated_delivery_date TIMESTAMP
+);
 
-CREATE TABLE order_items (
-    order_id VARCHAR(50),
+CREATE TABLE IF NOT EXISTS order_items (
+    order_id VARCHAR(50) REFERENCES orders(order_id),
     order_item_id INT,
-    product_id VARCHAR(50),
-    seller_id VARCHAR(50),
+    product_id VARCHAR(50) REFERENCES products(product_id),
+    seller_id VARCHAR(50) REFERENCES sellers(seller_id),
     shipping_limit_date TIMESTAMP,
     price FLOAT,
     freight_value FLOAT,
-
-    PRIMARY KEY(order_id, order_item_id),
-
-    CONSTRAINT fk_order
-    FOREIGN KEY(order_id)
-    REFERENCES orders(order_id),
-
-    CONSTRAINT fk_product
-    FOREIGN KEY(product_id)
-    REFERENCES products(product_id)
+    PRIMARY KEY (order_id, order_item_id)
 );
 
--- PAYMENTS TABLE
-
-CREATE TABLE payments (
-    order_id VARCHAR(50),
+CREATE TABLE IF NOT EXISTS payments (
+    order_id VARCHAR(50) REFERENCES orders(order_id),
     payment_sequential INT,
     payment_type VARCHAR(50),
     payment_installments INT,
     payment_value FLOAT,
+    PRIMARY KEY (order_id, payment_sequential)
+);
 
-    CONSTRAINT fk_payment_order
-    FOREIGN KEY(order_id)
-    REFERENCES orders(order_id)
+CREATE TABLE IF NOT EXISTS order_reviews (
+    review_id VARCHAR(50),
+    order_id VARCHAR(50) REFERENCES orders(order_id),
+    review_score INT,
+    review_comment_title VARCHAR(255),
+    review_comment_message TEXT,
+    review_creation_date TIMESTAMP,
+    review_answer_timestamp TIMESTAMP,
+    PRIMARY KEY (review_id, order_id)
 );

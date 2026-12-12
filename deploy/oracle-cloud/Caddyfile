@@ -1,0 +1,22 @@
+# Replace olist-bi.yourdomain.com with your domain (or use :80 for plain IP testing)
+olist-bi.yourdomain.com {
+    encode gzip
+
+    # Route API & WebSocket traffic to FastAPI
+    handle /api/* {
+        reverse_proxy 127.0.0.1:8000
+    }
+
+    handle /docs* {
+        reverse_proxy 127.0.0.1:8000
+    }
+
+    handle /openapi.json {
+        reverse_proxy 127.0.0.1:8000
+    }
+
+    # Route all UI pages to Flask Gunicorn frontend
+    handle {
+        reverse_proxy 127.0.0.1:5000
+    }
+}
